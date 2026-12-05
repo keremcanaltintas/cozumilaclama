@@ -615,29 +615,240 @@
   </style>
   <!-- ===== YILBAŞI TEMASI (BAŞLANGIÇ) - kaldırmak için bu blok ile alttaki YILBAŞI bloklarını silin ===== -->
   <style>
-    #ny-snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1500; }
-    #ny-overlay { position: fixed; inset: 0; background: rgba(8, 28, 20, .62); display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 5000; }
-    #ny-overlay.ny-show { display: flex; animation: nyFade .4s ease both; }
-    .ny-box { position: relative; width: 100%; max-width: 400px; text-align: center; border-radius: 24px; overflow: hidden; background: #fff; box-shadow: 0 25px 60px rgba(0, 0, 0, .35); animation: nyPop .5s cubic-bezier(.2, .9, .3, 1.2) both; }
-    .ny-head { padding: 2rem 1.5rem 1.6rem; background: linear-gradient(135deg, #0e3023 0%, #1D976C 100%); position: relative; }
-    .ny-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #c9a227, #f6d77a, #c9a227); }
-    .ny-head .ny-emoji { font-size: 2.4rem; line-height: 1; margin-bottom: .5rem; }
-    .ny-head h2 { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.8rem; margin: 0; color: #fff; letter-spacing: .5px; }
-    .ny-head h2 span { color: #f6d77a; }
-    .ny-body { padding: 1.5rem 1.6rem 1.7rem; }
-    .ny-body p { font-family: 'Poppins', sans-serif; font-weight: 400; font-size: .95rem; line-height: 1.65; margin: 0 0 1.3rem; color: #3b4f46; }
-    .ny-btns { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; }
-    .ny-btns a { font-family: 'Poppins', sans-serif; font-weight: 500; font-size: .9rem; padding: .7rem 1.2rem; border-radius: 999px; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
-    .ny-btns a:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(29, 151, 108, .25); }
-    .ny-btns .ny-wa { background: #1D976C; color: #fff; border: 2px solid #1D976C; }
-    .ny-btns .ny-tel { background: #fff; color: #0e7a55; border: 2px solid #1D976C; }
-    .ny-close { position: absolute; top: .6rem; right: .7rem; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .18); color: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; z-index: 1; }
-    .ny-close:hover { background: rgba(255, 255, 255, .35); }
-    .sh-logo { position: relative; }
-    #ny-hat { position: absolute; display: block; pointer-events: none; z-index: 3; line-height: 0; }
-    @keyframes nyFade { from { opacity: 0 } to { opacity: 1 } }
-    @keyframes nyPop { from { opacity: 0; transform: scale(.85) translateY(20px) } to { opacity: 1; transform: none } }
-    @media (prefers-reduced-motion: reduce) { .ny-box, #ny-overlay.ny-show { animation: none; } }
+    #ny-snow {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1500;
+    }
+
+    #ny-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 28, 20, .62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 5000;
+    }
+
+    #ny-overlay.ny-show {
+      display: flex;
+      animation: nyFade .4s ease both;
+    }
+
+    .ny-box {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, .35);
+      animation: nyPop .5s cubic-bezier(.2, .9, .3, 1.2) both;
+    }
+
+    .ny-head {
+      padding: 2rem 1.5rem 1.6rem;
+      background: linear-gradient(135deg, #0e3023 0%, #1D976C 100%);
+      position: relative;
+    }
+
+    .ny-head {
+      padding: 2rem 1.5rem 1.6rem;
+      background: linear-gradient(135deg, #0e3023 0%, #1D976C 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ny-head::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #c9a227, #f6d77a, #c9a227);
+    }
+
+    .ny-head .ny-emoji {
+      font-size: 2.4rem;
+      line-height: 1;
+      margin-bottom: .5rem;
+    }
+
+    .ny-head h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.8rem;
+      margin: 0;
+      color: #fff;
+      letter-spacing: .5px;
+    }
+
+    .ny-head .ny-emoji {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      margin-bottom: .5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ny-snowman {
+      width: 64px;
+      height: 64px;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .25));
+    }
+
+    .ny-kokina {
+      position: absolute;
+      width: 88px;
+      height: 88px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: .95;
+    }
+
+    .ny-kokina-l {
+      top: -8px;
+      left: -8px;
+    }
+
+    .ny-kokina-r {
+      bottom: -4px;
+      right: -8px;
+      transform: rotate(180deg);
+    }
+
+    .ny-head h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.8rem;
+      margin: 0;
+      color: #fff;
+      letter-spacing: .5px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ny-head h2 span {
+      color: #f6d77a;
+    }
+
+    .ny-body {
+      padding: 1.5rem 1.6rem 1.7rem;
+    }
+
+    .ny-body p {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 400;
+      font-size: .95rem;
+      line-height: 1.65;
+      margin: 0 0 1.3rem;
+      color: #3b4f46;
+    }
+
+    .ny-btns {
+      display: flex;
+      gap: .6rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .ny-btns a {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 500;
+      font-size: .9rem;
+      padding: .7rem 1.2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .ny-btns a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(29, 151, 108, .25);
+    }
+
+    .ny-btns .ny-wa {
+      background: #1D976C;
+      color: #fff;
+      border: 2px solid #1D976C;
+    }
+
+    .ny-btns .ny-tel {
+      background: #fff;
+      color: #0e7a55;
+      border: 2px solid #1D976C;
+    }
+
+    .ny-close {
+      position: absolute;
+      top: .6rem;
+      right: .7rem;
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .18);
+      color: #fff;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 1;
+    }
+
+    .ny-close:hover {
+      background: rgba(255, 255, 255, .35);
+    }
+
+    .sh-logo {
+      position: relative;
+    }
+
+    #ny-hat {
+      position: absolute;
+      display: block;
+      pointer-events: none;
+      z-index: 3;
+      line-height: 0;
+    }
+
+    @keyframes nyFade {
+      from {
+        opacity: 0
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    @keyframes nyPop {
+      from {
+        opacity: 0;
+        transform: scale(.85) translateY(20px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .ny-box,
+      #ny-overlay.ny-show {
+        animation: none;
+      }
+    }
   </style>
   <!-- ===== YILBAŞI TEMASI (BİTİŞ) ===== -->
 </head>
@@ -657,10 +868,13 @@
         <a href="#references">Referanslarımız</a>
         <a href="#google-reviews">Google Yorumları</a>
         <a href="#faq">SSS</a>
-        <a href="javascript:void(0);" onclick="openContactModal()" class="sh-m"><i class="bi bi-telephone"></i>&nbsp;Bize Ulaşın</a>
+        <a href="javascript:void(0);" onclick="openContactModal()" class="sh-m"><i
+            class="bi bi-telephone"></i>&nbsp;Bize Ulaşın</a>
       </nav>
-      <a class="sh-cta" href="javascript:void(0);" onclick="openContactModal()"><i class="bi bi-telephone"></i><span>Bize Ulaşın</span></a>
-      <button class="sh-burger" id="shBurger" type="button" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="shNav"><span></span><span></span><span></span></button>
+      <a class="sh-cta" href="javascript:void(0);" onclick="openContactModal()"><i
+          class="bi bi-telephone"></i><span>Bize Ulaşın</span></a>
+      <button class="sh-burger" id="shBurger" type="button" aria-label="Menüyü aç/kapat" aria-expanded="false"
+        aria-controls="shNav"><span></span><span></span><span></span></button>
     </div>
     <div class="sh-bar" id="shBar"></div>
   </header>
@@ -672,7 +886,8 @@
       <h2 id="animated-places" class="animated-box" style="transition: opacity 0.4s ease-in-out">EVLER</h2>
       <div class="hx-btns">
         <a class="hx-btn hx-b1" href="tel:05337356443"><i class="bi bi-telephone"></i> Hemen Ara</a>
-        <a class="hx-btn hx-b2" href="https://wa.me/905337356443" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+        <a class="hx-btn hx-b2" href="https://wa.me/905337356443" target="_blank" rel="noopener"><i
+            class="bi bi-whatsapp"></i> WhatsApp</a>
       </div>
       <div class="hx-chips">
         <span><i class="bi bi-patch-check-fill"></i> Sağlık Bakanlığı onaylı</span>
@@ -687,7 +902,8 @@
     <div class="wrap">
       <div class="sec-head" data-aos="fade-up">
         <h2>Neden Bizi Seçmelisiniz?</h2>
-        <p>Son teknoloji ekipmanlarımızla doğaya ve evcil hayvanlarınıza zarar vermeden, hızlı haşere temizleme tekniklerimizle tek seferde sonuca ulaşıyoruz.</p>
+        <p>Son teknoloji ekipmanlarımızla doğaya ve evcil hayvanlarınıza zarar vermeden, hızlı haşere temizleme
+          tekniklerimizle tek seferde sonuca ulaşıyoruz.</p>
       </div>
 
       <div class="cmp" data-aos="fade-up">
@@ -713,16 +929,20 @@
             <li><i class="bi bi-check-circle-fill"></i> Denetimlere hazır, belgeli ve garantili hizmet</li>
           </ul>
         </div>
-        <div class="cmp-cta"><a href="javascript:void(0);" onclick="openContactModal()">Bize Ulaşın <i class="bi bi-chevron-right"></i></a></div>
+        <div class="cmp-cta"><a href="javascript:void(0);" onclick="openContactModal()">Bize Ulaşın <i
+              class="bi bi-chevron-right"></i></a></div>
       </div>
 
       <div class="ab-grid">
         <div class="ab-txt" data-aos="fade-up">
           <h2>Hakkımızda</h2>
           <p class="ab-lead">Sağlığınızı, evinizi ve işletmenizi bilimsel ve güvenli yöntemlerle koruyoruz.</p>
-          <p>Çözüm İlaçlama olarak; insan sağlığını, çevre dengesini ve evcil hayvanlarımızın güvenliğini ön planda tutan profesyonel haşere kontrol çözümleri sunuyoruz.</p>
-          <p>Dünya Sağlık Örgütü (WHO) ve Sağlık Bakanlığı onaylı, hedef dışı canlılara zarar vermeyen yeni nesil biyosidal ürünlerimizle yaşam alanlarınızı istilalardan tamamen arındırıyoruz.</p>
-          <p class="ab-hl"><i class="bi bi-clock-history"></i><span>Uzman kadromuzla 7/24 kesintisiz, garantili ve güvenli ilaçlama desteği sağlıyoruz.</span></p>
+          <p>Çözüm İlaçlama olarak; insan sağlığını, çevre dengesini ve evcil hayvanlarımızın güvenliğini ön planda
+            tutan profesyonel haşere kontrol çözümleri sunuyoruz.</p>
+          <p>Dünya Sağlık Örgütü (WHO) ve Sağlık Bakanlığı onaylı, hedef dışı canlılara zarar vermeyen yeni nesil
+            biyosidal ürünlerimizle yaşam alanlarınızı istilalardan tamamen arındırıyoruz.</p>
+          <p class="ab-hl"><i class="bi bi-clock-history"></i><span>Uzman kadromuzla 7/24 kesintisiz, garantili ve
+              güvenli ilaçlama desteği sağlıyoruz.</span></p>
         </div>
         <div data-aos="fade-up">
           <div class="ab-stats">
@@ -731,17 +951,43 @@
             <div><b>%100</b><span>Garantili hizmet</span></div>
           </div>
           <div class="vm">
-            <div class="vm-card"><div class="vm-ic"><i class="bi bi-eye"></i></div><div><h3>Vizyonumuz</h3><p>Uşak ve çevresinde güvenli, çevre dostu ve ölçülebilir haşere kontrolünde ilk akla gelen marka olmak.</p></div></div>
-            <div class="vm-card"><div class="vm-ic"><i class="bi bi-bullseye"></i></div><div><h3>Misyonumuz</h3><p>Ev ve işletmeleri uzman ekip ve onaylı ürünlerle tek uygulamada kalıcı çözüme kavuşturmak; her işi şeffaf bilgilendirme ve garantiyle teslim etmek.</p></div></div>
+            <div class="vm-card">
+              <div class="vm-ic"><i class="bi bi-eye"></i></div>
+              <div>
+                <h3>Vizyonumuz</h3>
+                <p>Uşak ve çevresinde güvenli, çevre dostu ve ölçülebilir haşere kontrolünde ilk akla gelen marka olmak.
+                </p>
+              </div>
+            </div>
+            <div class="vm-card">
+              <div class="vm-ic"><i class="bi bi-bullseye"></i></div>
+              <div>
+                <h3>Misyonumuz</h3>
+                <p>Ev ve işletmeleri uzman ekip ve onaylı ürünlerle tek uygulamada kalıcı çözüme kavuşturmak; her işi
+                  şeffaf bilgilendirme ve garantiyle teslim etmek.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
       <div class="ab-feat" data-aos="fade-up">
-        <div><i class="bi bi-lightning-charge"></i><h3>Hızlı ve Garantili Çözüm</h3><p>Günlük yaşamınızı veya ticari faaliyetlerinizi aksatmadan en kısa sürede kalıcı hijyen sağlıyoruz.</p></div>
-        <div><i class="bi bi-bullseye"></i><h3>Tek Seferde Kesin Sonuç</h3><p>Yeni nesil formülasyonlarla haşere ve kemirgen istilalarını kaynağında bitiriyoruz.</p></div>
-        <div><i class="bi bi-award"></i><h3>Bakanlık ve DSÖ Onaylı</h3><p>Tüm biyosidal ürünlerimiz Sağlık Bakanlığı ve WHO onaylı, uluslararası standartlardadır.</p></div>
-        <div><i class="bi bi-tree"></i><h3>Çevre ve Evcil Dostu</h3><p>Doğaya, bitkilere ve evcil dostlarımıza zarar vermeyen ürünler tercih ediyoruz.</p></div>
+        <div><i class="bi bi-lightning-charge"></i>
+          <h3>Hızlı ve Garantili Çözüm</h3>
+          <p>Günlük yaşamınızı veya ticari faaliyetlerinizi aksatmadan en kısa sürede kalıcı hijyen sağlıyoruz.</p>
+        </div>
+        <div><i class="bi bi-bullseye"></i>
+          <h3>Tek Seferde Kesin Sonuç</h3>
+          <p>Yeni nesil formülasyonlarla haşere ve kemirgen istilalarını kaynağında bitiriyoruz.</p>
+        </div>
+        <div><i class="bi bi-award"></i>
+          <h3>Bakanlık ve DSÖ Onaylı</h3>
+          <p>Tüm biyosidal ürünlerimiz Sağlık Bakanlığı ve WHO onaylı, uluslararası standartlardadır.</p>
+        </div>
+        <div><i class="bi bi-tree"></i>
+          <h3>Çevre ve Evcil Dostu</h3>
+          <p>Doğaya, bitkilere ve evcil dostlarımıza zarar vermeyen ürünler tercih ediyoruz.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -794,7 +1040,8 @@
             <span class="srv-tag">Konut &amp; Apartman</span>
           </div>
           <h4>Ev ve Yaşam Alanı İlaçlama</h4>
-          <p>Daire, müstakil ev ve site ortak alanlarında çocuklara ve evcil dostlarınıza zarar vermeyen ürünlerle kalıcı hijyen sağlıyoruz.</p>
+          <p>Daire, müstakil ev ve site ortak alanlarında çocuklara ve evcil dostlarınıza zarar vermeyen ürünlerle
+            kalıcı hijyen sağlıyoruz.</p>
         </article>
 
         <article class="srv-card">
@@ -803,7 +1050,8 @@
             <span class="srv-tag">HACCP Uyumlu</span>
           </div>
           <h4>İş Yeri &amp; Ticari Pest Kontrol</h4>
-          <p>Restoran, kafe, fırın, market, otel ve üretim tesisleri için mevzuata uygun periyodik kontrol ve raporlama sunuyoruz.</p>
+          <p>Restoran, kafe, fırın, market, otel ve üretim tesisleri için mevzuata uygun periyodik kontrol ve raporlama
+            sunuyoruz.</p>
         </article>
 
         <article class="srv-card">
@@ -812,7 +1060,8 @@
             <span class="srv-tag">Kokusuz Formül</span>
           </div>
           <h4>Kokusuz Jel ve Sıvı Uygulama</h4>
-          <p>Evinizden ayrılmanıza gerek kalmadan mutfak, dolap arkası ve nemli bölgelerde nokta atışı, leke bırakmayan uygulama yapıyoruz.</p>
+          <p>Evinizden ayrılmanıza gerek kalmadan mutfak, dolap arkası ve nemli bölgelerde nokta atışı, leke bırakmayan
+            uygulama yapıyoruz.</p>
         </article>
 
         <article class="srv-card">
@@ -821,7 +1070,8 @@
             <span class="srv-tag">ULV Teknolojisi</span>
           </div>
           <h4>ULV Soğuk Sisleme &amp; Dezenfeksiyon</h4>
-          <p>Mikron düzeyindeki sisleme cihazlarımızla en dar çatlaklara ve yüksek tavanlı depolara kadar ulaşarak tam koruma sağlıyoruz.</p>
+          <p>Mikron düzeyindeki sisleme cihazlarımızla en dar çatlaklara ve yüksek tavanlı depolara kadar ulaşarak tam
+            koruma sağlıyoruz.</p>
         </article>
 
         <article class="srv-card">
@@ -830,7 +1080,8 @@
             <span class="srv-tag">Dış Bariyer</span>
           </div>
           <h4>Kemirgen ve Bahçe İlaçlama</h4>
-          <p>Bahçe, veranda, bodrum ve çevre hatlarında güvenli yem istasyonları ve bariyer uygulamasıyla zararlıları içeri girmeden durduruyoruz.</p>
+          <p>Bahçe, veranda, bodrum ve çevre hatlarında güvenli yem istasyonları ve bariyer uygulamasıyla zararlıları
+            içeri girmeden durduruyoruz.</p>
         </article>
 
         <article class="srv-card">
@@ -839,17 +1090,32 @@
             <span class="srv-tag">7/24 Destek</span>
           </div>
           <h4>Hızlı Keşif ve Acil Müdahale</h4>
-          <p>Uşak ve çevresinde aynı gün ücretsiz ön değerlendirme, haşere türüne özel yöntem seçimi ve garantili uygulama desteği veriyoruz.</p>
+          <p>Uşak ve çevresinde aynı gün ücretsiz ön değerlendirme, haşere türüne özel yöntem seçimi ve garantili
+            uygulama desteği veriyoruz.</p>
         </article>
       </div>
     </div>
 
     <div class="pro" data-aos="fade-up">
-      <div class="sec-head"><h2>Neden Profesyonel İlaçlama?</h2></div>
+      <div class="sec-head">
+        <h2>Neden Profesyonel İlaçlama?</h2>
+      </div>
       <div class="pro-grid">
-        <div class="pro-card"><i class="bi bi-shield-check"></i><h4>Sağlık ve Hijyen Koruması</h4><p>Haşereler; dizanteri, tifo, kolera ve sıtma gibi birçok ciddi hastalığın taşıyıcısıdır. Profesyonel ilaçlama, ailenizin ve çalışanlarınızın sağlığını güvence altına alır.</p></div>
-        <div class="pro-card"><i class="bi bi-patch-check"></i><h4>Sağlık Bakanlığı Onaylı &amp; Güvenli</h4><p>Bilinçsiz ve lisanssız yapılan ilaçlamalar ciddi zehirlenmelere yol açabilir. Biz, Sağlık Bakanlığı onaylı ve insan sağlığına zararsız özel etken maddeler kullanıyoruz.</p></div>
-        <div class="pro-card"><i class="bi bi-house-gear"></i><h4>Maddi Hasarların Önlenmesi</h4><p>Kemirgenler ve böcekler elektrik kablolarını kemirerek yangın riski oluşturur, ahşap yapılara ve yalıtım malzemelerine zarar vererek büyük maddi hasarlara neden olur.</p></div>
+        <div class="pro-card"><i class="bi bi-shield-check"></i>
+          <h4>Sağlık ve Hijyen Koruması</h4>
+          <p>Haşereler; dizanteri, tifo, kolera ve sıtma gibi birçok ciddi hastalığın taşıyıcısıdır. Profesyonel
+            ilaçlama, ailenizin ve çalışanlarınızın sağlığını güvence altına alır.</p>
+        </div>
+        <div class="pro-card"><i class="bi bi-patch-check"></i>
+          <h4>Sağlık Bakanlığı Onaylı &amp; Güvenli</h4>
+          <p>Bilinçsiz ve lisanssız yapılan ilaçlamalar ciddi zehirlenmelere yol açabilir. Biz, Sağlık Bakanlığı onaylı
+            ve insan sağlığına zararsız özel etken maddeler kullanıyoruz.</p>
+        </div>
+        <div class="pro-card"><i class="bi bi-house-gear"></i>
+          <h4>Maddi Hasarların Önlenmesi</h4>
+          <p>Kemirgenler ve böcekler elektrik kablolarını kemirerek yangın riski oluşturur, ahşap yapılara ve yalıtım
+            malzemelerine zarar vererek büyük maddi hasarlara neden olur.</p>
+        </div>
       </div>
     </div>
 
@@ -860,20 +1126,35 @@
           <p>Keşiften garantiye kadar her adım şeffaf ve planlı ilerler.</p>
         </div>
         <ol class="steps" data-aos="fade-up">
-          <li><span class="st-n">1</span><i class="bi bi-search"></i><h3>Keşif ve Analiz</h3><p>Uzman ekibimiz mekânı inceler, haşere türünü ve istila kaynağını belirler.</p></li>
-          <li><span class="st-n">2</span><i class="bi bi-clipboard2-check"></i><h3>Planlama</h3><p>Mekâna ve türe uygun, Bakanlık onaylı ürün ve yöntem seçilir.</p></li>
-          <li><span class="st-n">3</span><i class="bi bi-droplet-half"></i><h3>Uygulama</h3><p>Kokusuz, insan ve evcil hayvan dostu ürünlerle günlük yaşamınızı aksatmadan uygulama yapılır.</p></li>
-          <li><span class="st-n">4</span><i class="bi bi-patch-check"></i><h3>Takip ve Garanti</h3><p>Sonuç kontrol edilir, garantili hizmetle desteğimiz devam eder.</p></li>
+          <li><span class="st-n">1</span><i class="bi bi-search"></i>
+            <h3>Keşif ve Analiz</h3>
+            <p>Uzman ekibimiz mekânı inceler, haşere türünü ve istila kaynağını belirler.</p>
+          </li>
+          <li><span class="st-n">2</span><i class="bi bi-clipboard2-check"></i>
+            <h3>Planlama</h3>
+            <p>Mekâna ve türe uygun, Bakanlık onaylı ürün ve yöntem seçilir.</p>
+          </li>
+          <li><span class="st-n">3</span><i class="bi bi-droplet-half"></i>
+            <h3>Uygulama</h3>
+            <p>Kokusuz, insan ve evcil hayvan dostu ürünlerle günlük yaşamınızı aksatmadan uygulama yapılır.</p>
+          </li>
+          <li><span class="st-n">4</span><i class="bi bi-patch-check"></i>
+            <h3>Takip ve Garanti</h3>
+            <p>Sonuç kontrol edilir, garantili hizmetle desteğimiz devam eder.</p>
+          </li>
         </ol>
       </div>
     </div>
 
     <div class="gal" data-aos="fade-up">
       <div class="gal-main" id="galMain">
-        <img id="carouselImage" src="images/ilaclamaResimler/mutfak_ilaclama.jpg" title="uşak çözüm ilaçlama" alt="uşak çözüm ilaçlama" />
+        <img id="carouselImage" src="images/ilaclamaResimler/mutfak_ilaclama.jpg" title="uşak çözüm ilaçlama"
+          alt="uşak çözüm ilaçlama" />
         <span id="imageCounter" class="gal-badge">1 / 10</span>
-        <button class="gal-btn gal-l" id="prevBtn" type="button" aria-label="Önceki resim"><i class="bi bi-chevron-left"></i></button>
-        <button class="gal-btn gal-r" id="nextBtn" type="button" aria-label="Sonraki resim"><i class="bi bi-chevron-right"></i></button>
+        <button class="gal-btn gal-l" id="prevBtn" type="button" aria-label="Önceki resim"><i
+            class="bi bi-chevron-left"></i></button>
+        <button class="gal-btn gal-r" id="nextBtn" type="button" aria-label="Sonraki resim"><i
+            class="bi bi-chevron-right"></i></button>
       </div>
       <div class="gal-thumbs" id="galThumbs" role="tablist" aria-label="Fotoğraf küçük resimleri"></div>
     </div>
@@ -1335,10 +1616,10 @@
           <button class="gr-slider-btn gr-slider-prev" id="grPrevBtn" aria-label="Önceki Yorumlar">
             <i class="bi bi-chevron-left"></i>
           </button>
-          
+
           <div class="gr-reviews-track-wrapper">
             <div class="gr-reviews-track" id="grReviewsTrack">
-              
+
               <!-- Review 1 -->
               <div class="gr-review-card">
                 <div class="gr-rc-top">
@@ -1353,10 +1634,14 @@
                   </div>
                   <div class="gr-google-badge">
                     <svg class="gr-g-icon" viewBox="0 0 24 24">
-                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                      <path fill="#4285F4"
+                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                      <path fill="#34A853"
+                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                      <path fill="#FBBC05"
+                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                      <path fill="#EA4335"
+                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
                     </svg>
                   </div>
                 </div>
@@ -1371,7 +1656,9 @@
                   <span class="gr-verified-tag"><i class="bi bi-patch-check-fill"></i> Doğrulanmış</span>
                 </div>
                 <div class="gr-rc-body">
-                  <p class="gr-comment">"İşlerinde gerçekten çok titizler ve disiplinliler her yeri köşe bucak ilaçladılar ve beni bu böcek derdinden kurtardılar gerçekten ellerine emeklerine sağlık rahatlıkla ulaşabilirsiniz çok memnun kaldım :)))"</p>
+                  <p class="gr-comment">"İşlerinde gerçekten çok titizler ve disiplinliler her yeri köşe bucak
+                    ilaçladılar ve beni bu böcek derdinden kurtardılar gerçekten ellerine emeklerine sağlık rahatlıkla
+                    ulaşabilirsiniz çok memnun kaldım :)))"</p>
                 </div>
               </div>
 
@@ -1389,10 +1676,14 @@
                   </div>
                   <div class="gr-google-badge">
                     <svg class="gr-g-icon" viewBox="0 0 24 24">
-                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                      <path fill="#4285F4"
+                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                      <path fill="#34A853"
+                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                      <path fill="#FBBC05"
+                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                      <path fill="#EA4335"
+                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
                     </svg>
                   </div>
                 </div>
@@ -1407,7 +1698,9 @@
                   <span class="gr-verified-tag"><i class="bi bi-patch-check-fill"></i> Doğrulanmış</span>
                 </div>
                 <div class="gr-rc-body">
-                  <p class="gr-comment">"Merhaba, iletişim kurduktan çok kısa bir süre sonra, profesyonel bir ekip evime geldi. Detaylıca bilgilendirme yapıldı. Güleryüzlü hizmet aldım. Daha ötesi evden beraber çıktık ve beni gideceğim yere kadar araçlarıyla bıraktılar. Kadir bey ve ekibine çok teşekkür ederim"</p>
+                  <p class="gr-comment">"Merhaba, iletişim kurduktan çok kısa bir süre sonra, profesyonel bir ekip evime
+                    geldi. Detaylıca bilgilendirme yapıldı. Güleryüzlü hizmet aldım. Daha ötesi evden beraber çıktık ve
+                    beni gideceğim yere kadar araçlarıyla bıraktılar. Kadir bey ve ekibine çok teşekkür ederim"</p>
                 </div>
               </div>
 
@@ -1425,10 +1718,14 @@
                   </div>
                   <div class="gr-google-badge">
                     <svg class="gr-g-icon" viewBox="0 0 24 24">
-                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                      <path fill="#4285F4"
+                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                      <path fill="#34A853"
+                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                      <path fill="#FBBC05"
+                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                      <path fill="#EA4335"
+                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
                     </svg>
                   </div>
                 </div>
@@ -1443,7 +1740,10 @@
                   <span class="gr-verified-tag"><i class="bi bi-patch-check-fill"></i> Doğrulanmış</span>
                 </div>
                 <div class="gr-rc-body">
-                  <p class="gr-comment">"Hizmetten son derece memnun kaldım. Ekip son derece profesyonel, dakik ve işini titizlikle yapan bir firma. Tüm süreci detaylı şekilde anlattılar ve uygulama sırasında da oldukça özenli davrandılar. Kullandıkları ürünler kaliteli ve güven vericiydi. Gönül rahatlığıyla tavsiye ederim."</p>
+                  <p class="gr-comment">"Hizmetten son derece memnun kaldım. Ekip son derece profesyonel, dakik ve işini
+                    titizlikle yapan bir firma. Tüm süreci detaylı şekilde anlattılar ve uygulama sırasında da oldukça
+                    özenli davrandılar. Kullandıkları ürünler kaliteli ve güven vericiydi. Gönül rahatlığıyla tavsiye
+                    ederim."</p>
                 </div>
               </div>
 
@@ -1461,10 +1761,14 @@
                   </div>
                   <div class="gr-google-badge">
                     <svg class="gr-g-icon" viewBox="0 0 24 24">
-                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                      <path fill="#4285F4"
+                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                      <path fill="#34A853"
+                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                      <path fill="#FBBC05"
+                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                      <path fill="#EA4335"
+                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
                     </svg>
                   </div>
                 </div>
@@ -1479,7 +1783,9 @@
                   <span class="gr-verified-tag"><i class="bi bi-patch-check-fill"></i> Doğrulanmış</span>
                 </div>
                 <div class="gr-rc-body">
-                  <p class="gr-comment">"Verilen hizmetten çok memnun kaldık. Evimizde tahta kurusu ve haşere sorunu vardı tek ilaçlamada çözüldü. Kadir beye işini layıkıyla yaptığı için çok teşekkür ederim şiddetle tavsiye ederim ÇÖZÜM İLAÇLAMA."</p>
+                  <p class="gr-comment">"Verilen hizmetten çok memnun kaldık. Evimizde tahta kurusu ve haşere sorunu
+                    vardı tek ilaçlamada çözüldü. Kadir beye işini layıkıyla yaptığı için çok teşekkür ederim şiddetle
+                    tavsiye ederim ÇÖZÜM İLAÇLAMA."</p>
                 </div>
               </div>
 
@@ -1497,10 +1803,14 @@
                   </div>
                   <div class="gr-google-badge">
                     <svg class="gr-g-icon" viewBox="0 0 24 24">
-                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                      <path fill="#4285F4"
+                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                      <path fill="#34A853"
+                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                      <path fill="#FBBC05"
+                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                      <path fill="#EA4335"
+                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
                     </svg>
                   </div>
                 </div>
@@ -1515,7 +1825,9 @@
                   <span class="gr-verified-tag"><i class="bi bi-patch-check-fill"></i> Doğrulanmış</span>
                 </div>
                 <div class="gr-rc-body">
-                  <p class="gr-comment">"Çözüm İlaçlama'dan çok memnun kaldık asla inanmıyordum tahta kurusunun biteceğine ama kendilerinden o kadar emin konuştular ki dediklerini de yaptılar gerçekten çok teşekkür ederiz sayenizde kurtulduk."</p>
+                  <p class="gr-comment">"Çözüm İlaçlama'dan çok memnun kaldık asla inanmıyordum tahta kurusunun
+                    biteceğine ama kendilerinden o kadar emin konuştular ki dediklerini de yaptılar gerçekten çok
+                    teşekkür ederiz sayenizde kurtulduk."</p>
                 </div>
               </div>
 
@@ -1533,10 +1845,14 @@
                   </div>
                   <div class="gr-google-badge">
                     <svg class="gr-g-icon" viewBox="0 0 24 24">
-                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                      <path fill="#4285F4"
+                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                      <path fill="#34A853"
+                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                      <path fill="#FBBC05"
+                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                      <path fill="#EA4335"
+                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
                     </svg>
                   </div>
                 </div>
@@ -1551,7 +1867,8 @@
                   <span class="gr-verified-tag"><i class="bi bi-patch-check-fill"></i> Doğrulanmış</span>
                 </div>
                 <div class="gr-rc-body">
-                  <p class="gr-comment">"İşlerini en mükemmel şekilde yaptılar. Çok memnun kaldık. Evimizde 1 tane böcek bile kalmadı. Tereddüt etmeden arayın."</p>
+                  <p class="gr-comment">"İşlerini en mükemmel şekilde yaptılar. Çok memnun kaldık. Evimizde 1 tane böcek
+                    bile kalmadı. Tereddüt etmeden arayın."</p>
                 </div>
               </div>
 
@@ -1569,10 +1886,14 @@
                   </div>
                   <div class="gr-google-badge">
                     <svg class="gr-g-icon" viewBox="0 0 24 24">
-                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                      <path fill="#4285F4"
+                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                      <path fill="#34A853"
+                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                      <path fill="#FBBC05"
+                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                      <path fill="#EA4335"
+                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
                     </svg>
                   </div>
                 </div>
@@ -1587,7 +1908,9 @@
                   <span class="gr-verified-tag"><i class="bi bi-patch-check-fill"></i> Doğrulanmış</span>
                 </div>
                 <div class="gr-rc-body">
-                  <p class="gr-comment">"Ev ilaçlama hizmetinden son derece memnun kaldım. Randevu saatine tam zamanında geldiler, işlemi detaylıca anlattılar ve çok titiz çalıştılar. Kullanılan ilaçlar kokusuz ve güven vericiydi. Kesinlikle tavsiye ederim."</p>
+                  <p class="gr-comment">"Ev ilaçlama hizmetinden son derece memnun kaldım. Randevu saatine tam zamanında
+                    geldiler, işlemi detaylıca anlattılar ve çok titiz çalıştılar. Kullanılan ilaçlar kokusuz ve güven
+                    vericiydi. Kesinlikle tavsiye ederim."</p>
                 </div>
               </div>
 
@@ -1605,10 +1928,14 @@
                   </div>
                   <div class="gr-google-badge">
                     <svg class="gr-g-icon" viewBox="0 0 24 24">
-                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                      <path fill="#4285F4"
+                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                      <path fill="#34A853"
+                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                      <path fill="#FBBC05"
+                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                      <path fill="#EA4335"
+                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
                     </svg>
                   </div>
                 </div>
@@ -1623,7 +1950,9 @@
                   <span class="gr-verified-tag"><i class="bi bi-patch-check-fill"></i> Doğrulanmış</span>
                 </div>
                 <div class="gr-rc-body">
-                  <p class="gr-comment">"Uşağın en iyi ilaçlama yeri işlerinde çok iyiler bütün tahtakuruları temizlendi, güleryüzlü sempatik çalışanlarıyla gerekli işlemleri yerine getirdikleri için çok teşekkürler."</p>
+                  <p class="gr-comment">"Uşağın en iyi ilaçlama yeri işlerinde çok iyiler bütün tahtakuruları
+                    temizlendi, güleryüzlü sempatik çalışanlarıyla gerekli işlemleri yerine getirdikleri için çok
+                    teşekkürler."</p>
                 </div>
               </div>
 
@@ -1641,10 +1970,14 @@
                   </div>
                   <div class="gr-google-badge">
                     <svg class="gr-g-icon" viewBox="0 0 24 24">
-                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                      <path fill="#4285F4"
+                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                      <path fill="#34A853"
+                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                      <path fill="#FBBC05"
+                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                      <path fill="#EA4335"
+                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
                     </svg>
                   </div>
                 </div>
@@ -1659,7 +1992,8 @@
                   <span class="gr-verified-tag"><i class="bi bi-patch-check-fill"></i> Doğrulanmış</span>
                 </div>
                 <div class="gr-rc-body">
-                  <p class="gr-comment">"İşini hakkıyla yapan nadir firmalardan. Zamanında geldiler, detaylıca ilaçlama yapıp bilgilendirdiler. Teşekkürler Çözüm İlaçlama."</p>
+                  <p class="gr-comment">"İşini hakkıyla yapan nadir firmalardan. Zamanında geldiler, detaylıca ilaçlama
+                    yapıp bilgilendirdiler. Teşekkürler Çözüm İlaçlama."</p>
                 </div>
               </div>
 
@@ -1677,10 +2011,14 @@
                   </div>
                   <div class="gr-google-badge">
                     <svg class="gr-g-icon" viewBox="0 0 24 24">
-                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                      <path fill="#4285F4"
+                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                      <path fill="#34A853"
+                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                      <path fill="#FBBC05"
+                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                      <path fill="#EA4335"
+                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
                     </svg>
                   </div>
                 </div>
@@ -1695,7 +2033,8 @@
                   <span class="gr-verified-tag"><i class="bi bi-patch-check-fill"></i> Doğrulanmış</span>
                 </div>
                 <div class="gr-rc-body">
-                  <p class="gr-comment">"Garantili ve güvenilir hizmet. İlaçlama sonrası hiçbir problem yaşamadık. Kadir Bey ve ekibine ilgilerinden dolayı teşekkür ederim."</p>
+                  <p class="gr-comment">"Garantili ve güvenilir hizmet. İlaçlama sonrası hiçbir problem yaşamadık. Kadir
+                    Bey ve ekibine ilgilerinden dolayı teşekkür ederim."</p>
                 </div>
               </div>
 
@@ -1713,10 +2052,14 @@
                   </div>
                   <div class="gr-google-badge">
                     <svg class="gr-g-icon" viewBox="0 0 24 24">
-                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                      <path fill="#4285F4"
+                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                      <path fill="#34A853"
+                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                      <path fill="#FBBC05"
+                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                      <path fill="#EA4335"
+                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
                     </svg>
                   </div>
                 </div>
@@ -1731,7 +2074,8 @@
                   <span class="gr-verified-tag"><i class="bi bi-patch-check-fill"></i> Doğrulanmış</span>
                 </div>
                 <div class="gr-rc-body">
-                  <p class="gr-comment">"Uşak'ta güvenebileceğiniz tek adres. Tahta kurusu ve böcek sorunumuzu kökten çözdüler. Elinize emeğinize sağlık."</p>
+                  <p class="gr-comment">"Uşak'ta güvenebileceğiniz tek adres. Tahta kurusu ve böcek sorunumuzu kökten
+                    çözdüler. Elinize emeğinize sağlık."</p>
                 </div>
               </div>
 
@@ -1749,10 +2093,14 @@
                   </div>
                   <div class="gr-google-badge">
                     <svg class="gr-g-icon" viewBox="0 0 24 24">
-                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                      <path fill="#4285F4"
+                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                      <path fill="#34A853"
+                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                      <path fill="#FBBC05"
+                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                      <path fill="#EA4335"
+                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
                     </svg>
                   </div>
                 </div>
@@ -1767,7 +2115,8 @@
                   <span class="gr-verified-tag"><i class="bi bi-patch-check-fill"></i> Doğrulanmış</span>
                 </div>
                 <div class="gr-rc-body">
-                  <p class="gr-comment">"Hızlı, temiz ve etkili ilaçlama. Fiyat performansı ve güler yüzlü hizmeti için Kadir Bey'e ve ekibine teşekkürler."</p>
+                  <p class="gr-comment">"Hızlı, temiz ve etkili ilaçlama. Fiyat performansı ve güler yüzlü hizmeti için
+                    Kadir Bey'e ve ekibine teşekkürler."</p>
                 </div>
               </div>
 
@@ -1785,14 +2134,19 @@
           <div class="gr-footer-google-meta">
             <div class="gr-g-meta-left">
               <svg viewBox="0 0 24 24" width="16" height="16">
-                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                <path fill="#4285F4"
+                  d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                <path fill="#34A853"
+                  d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                <path fill="#FBBC05"
+                  d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                <path fill="#EA4335"
+                  d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
               </svg>
               <span>Google Haritalar doğrulanmış gerçek müşteri değerlendirmeleri</span>
             </div>
-            <a href="https://www.google.com/maps/place/U%C5%9Fak+%C3%87%C3%B6z%C3%BCm+%C4%B0la%C3%A7lama+ve+dezenfeksiyon/@38.6768362,29.3843126,17z/data=!4m8!3m7!1s0x14c87f814f3660e5:0xf9841326ec7ffa86!8m2!3d38.6768362!4d29.3843126!9m1!1b1!16s%2Fg%2F11vwk0sr1s" target="_blank" rel="noopener noreferrer" class="gr-maps-link">
+            <a href="https://www.google.com/maps/place/U%C5%9Fak+%C3%87%C3%B6z%C3%BCm+%C4%B0la%C3%A7lama+ve+dezenfeksiyon/@38.6768362,29.3843126,17z/data=!4m8!3m7!1s0x14c87f814f3660e5:0xf9841326ec7ffa86!8m2!3d38.6768362!4d29.3843126!9m1!1b1!16s%2Fg%2F11vwk0sr1s"
+              target="_blank" rel="noopener noreferrer" class="gr-maps-link">
               Tüm Yorumları Google'da Gör <i class="bi bi-box-arrow-up-right"></i>
             </a>
           </div>
@@ -1826,19 +2180,42 @@
     </div>
   </section>
 
-    <section class="faq sx" id="faq">
+  <section class="faq sx" id="faq">
     <div class="wrap">
       <div class="sec-head" data-aos="fade-up">
         <h2>Sıkça Sorulan Sorular</h2>
         <p>Aklınıza takılan bir şey varsa bize yazmaktan çekinmeyin.</p>
       </div>
       <div class="faq-list" data-aos="fade-up">
-        <details open><summary>İlaçlama evcil hayvanlarıma ve çocuklarıma zarar verir mi?</summary><p>Hayır. Sağlık Bakanlığı ve Dünya Sağlık Örgütü onaylı, hedef dışı canlılara zarar vermeyen ürünler kullanıyoruz. Uygulama öncesinde ve sonrasında ekibimiz size gerekli bilgilendirmeyi yapar.</p></details>
-        <details><summary>Tek uygulama yeterli oluyor mu?</summary><p>Yeni nesil formülasyonlarımızla istilaları kaynağında bitirerek tek uygulamada kesin sonuç hedefliyoruz. Garantili hizmetimiz kapsamında takip desteği de sunuyoruz.</p></details>
-        <details><summary>Kullandığınız ilaçlar kokulu mu?</summary><p>Ürünlerimiz kokusuz ve güven vericidir. Günlük yaşamınız ya da işletmenizin faaliyeti aksamaz.</p></details>
-        <details><summary>Hangi haşerelere karşı hizmet veriyorsunuz?</summary><p>Kene, hamam böceği, kara sinek, pire, tahtakurusu, fare ve sıçan başta olmak üzere her türlü böcek ve kemirgen için çözüm sunuyoruz.</p></details>
-        <details><summary>Hangi mekânlara hizmet veriyorsunuz?</summary><p>Ev, iş yeri, okul ve eğitim kurumu, site ve apartman, market, otel, AVM, fırın ve cafe gibi tüm yaşam ve çalışma alanlarına hizmet veriyoruz.</p></details>
-        <details><summary>Acil durumda size nasıl ulaşabilirim?</summary><p>7/24 telefon ve WhatsApp üzerinden bize ulaşabilirsiniz. Acil durumlarda profesyonel ekibimiz hızlıca müdahale eder.</p></details>
+        <details open>
+          <summary>İlaçlama evcil hayvanlarıma ve çocuklarıma zarar verir mi?</summary>
+          <p>Hayır. Sağlık Bakanlığı ve Dünya Sağlık Örgütü onaylı, hedef dışı canlılara zarar vermeyen ürünler
+            kullanıyoruz. Uygulama öncesinde ve sonrasında ekibimiz size gerekli bilgilendirmeyi yapar.</p>
+        </details>
+        <details>
+          <summary>Tek uygulama yeterli oluyor mu?</summary>
+          <p>Yeni nesil formülasyonlarımızla istilaları kaynağında bitirerek tek uygulamada kesin sonuç hedefliyoruz.
+            Garantili hizmetimiz kapsamında takip desteği de sunuyoruz.</p>
+        </details>
+        <details>
+          <summary>Kullandığınız ilaçlar kokulu mu?</summary>
+          <p>Ürünlerimiz kokusuz ve güven vericidir. Günlük yaşamınız ya da işletmenizin faaliyeti aksamaz.</p>
+        </details>
+        <details>
+          <summary>Hangi haşerelere karşı hizmet veriyorsunuz?</summary>
+          <p>Kene, hamam böceği, kara sinek, pire, tahtakurusu, fare ve sıçan başta olmak üzere her türlü böcek ve
+            kemirgen için çözüm sunuyoruz.</p>
+        </details>
+        <details>
+          <summary>Hangi mekânlara hizmet veriyorsunuz?</summary>
+          <p>Ev, iş yeri, okul ve eğitim kurumu, site ve apartman, market, otel, AVM, fırın ve cafe gibi tüm yaşam ve
+            çalışma alanlarına hizmet veriyoruz.</p>
+        </details>
+        <details>
+          <summary>Acil durumda size nasıl ulaşabilirim?</summary>
+          <p>7/24 telefon ve WhatsApp üzerinden bize ulaşabilirsiniz. Acil durumlarda profesyonel ekibimiz hızlıca
+            müdahale eder.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -1856,7 +2233,8 @@
         </div>
 
         <h2>Haşere sorununuzu bugün çözelim.</h2>
-        <p>Bir telefon ya da mesaj yeterli. Uşak ve çevresindeki uzman ekibimiz en kısa sürede adresinize ulaşarak garantili ve kokusuz çözüm sunar.</p>
+        <p>Bir telefon ya da mesaj yeterli. Uşak ve çevresindeki uzman ekibimiz en kısa sürede adresinize ulaşarak
+          garantili ve kokusuz çözüm sunar.</p>
 
         <div class="cta-perks">
           <div class="cta-perk">
@@ -2017,10 +2395,61 @@
       <button type="button" class="ny-close" id="ny-close" aria-label="Kapat">&times;</button>
       <div class="ny-head">
         <div class="ny-emoji">🎄</div>
+        <svg class="ny-kokina ny-kokina-l" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M8 10 Q34 26 52 54" stroke="#1b5e3a" stroke-width="3" fill="none" stroke-linecap="round" />
+          <path d="M12 18 C2 32 10 46 24 38 C28 30 22 20 12 18 Z" fill="#2e8b57" />
+          <path d="M22 10 C34 2 48 12 38 24 C30 26 22 20 22 10 Z" fill="#1f6f43" />
+          <path d="M30 34 C18 48 26 62 40 52 C42 44 36 36 30 34 Z" fill="#2e8b57" />
+          <path d="M40 24 C54 18 66 30 54 40 C46 42 38 34 40 24 Z" fill="#247a4b" />
+          <circle cx="24" cy="24" r="5.5" fill="#d62839" />
+          <circle cx="22.5" cy="22.5" r="1.6" fill="#ff9aa2" />
+          <circle cx="34" cy="28" r="5" fill="#e63946" />
+          <circle cx="32.5" cy="26.5" r="1.4" fill="#ff9aa2" />
+          <circle cx="29" cy="18" r="4.5" fill="#c1121f" />
+          <circle cx="27.8" cy="16.8" r="1.3" fill="#ff9aa2" />
+          <circle cx="44" cy="40" r="4.8" fill="#d62839" />
+          <circle cx="42.5" cy="38.5" r="1.4" fill="#ff9aa2" />
+        </svg>
+        <svg class="ny-kokina ny-kokina-r" viewBox="0 0 100 100" aria-hidden="true">
+          <path d="M8 10 Q34 26 52 54" stroke="#1b5e3a" stroke-width="3" fill="none" stroke-linecap="round" />
+          <path d="M12 18 C2 32 10 46 24 38 C28 30 22 20 12 18 Z" fill="#2e8b57" />
+          <path d="M22 10 C34 2 48 12 38 24 C30 26 22 20 22 10 Z" fill="#1f6f43" />
+          <path d="M30 34 C18 48 26 62 40 52 C42 44 36 36 30 34 Z" fill="#2e8b57" />
+          <path d="M40 24 C54 18 66 30 54 40 C46 42 38 34 40 24 Z" fill="#247a4b" />
+          <circle cx="24" cy="24" r="5.5" fill="#d62839" />
+          <circle cx="22.5" cy="22.5" r="1.6" fill="#ff9aa2" />
+          <circle cx="34" cy="28" r="5" fill="#e63946" />
+          <circle cx="32.5" cy="26.5" r="1.4" fill="#ff9aa2" />
+          <circle cx="29" cy="18" r="4.5" fill="#c1121f" />
+          <circle cx="27.8" cy="16.8" r="1.3" fill="#ff9aa2" />
+          <circle cx="44" cy="40" r="4.8" fill="#d62839" />
+          <circle cx="42.5" cy="38.5" r="1.4" fill="#ff9aa2" />
+        </svg>
+        <div class="ny-emoji">
+          <svg class="ny-snowman" viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="56" r="17" fill="#ffffff" stroke="#d9ece3" stroke-width="2" />
+            <circle cx="40" cy="34" r="12" fill="#ffffff" stroke="#d9ece3" stroke-width="2" />
+            <path d="M24 44 L11 36 M15 38 L12 32 M56 44 L69 36 M65 38 L68 32" stroke="#6d4c3d" stroke-width="2.4"
+              stroke-linecap="round" />
+            <rect x="27" y="21" width="26" height="4" rx="2" fill="#1f2933" />
+            <rect x="31" y="9" width="18" height="13" rx="2" fill="#1f2933" />
+            <rect x="31" y="18" width="18" height="3" fill="#d62839" />
+            <circle cx="46" cy="19" r="2.3" fill="#e63946" />
+            <path d="M47 18 C51 15 53 19 49 21 Z" fill="#2e8b57" />
+            <circle cx="36" cy="32" r="1.6" fill="#1f2933" />
+            <circle cx="44" cy="32" r="1.6" fill="#1f2933" />
+            <polygon points="40,34 48,36 40,38" fill="#f77f00" />
+            <path d="M35 40 Q40 43 45 40" stroke="#1f2933" stroke-width="1.5" fill="none" stroke-linecap="round" />
+            <path d="M30 43 Q40 47 50 43 L49 48 Q40 51 31 48 Z" fill="#d62839" />
+            <path d="M44 46 L48 56 L43 57 L40 47 Z" fill="#c1121f" />
+            <circle cx="40" cy="54" r="1.8" fill="#1f2933" />
+            <circle cx="40" cy="60" r="1.8" fill="#1f2933" />
+          </svg>
+        </div>
         <h2 id="ny-title">Mutlu <span>Yıllar!</span></h2>
       </div>
       <div class="ny-body">
-        <p>Çözüm İlaçlama ailesi olarak 2027'nin size sağlık ve huzur getirmesini dileriz. Yeni yıla haşeresiz girin!</p>
+        <p>Çözüm İlaçlama ailesi olarak 2027'nin size sağlık ve huzur getirmesini dileriz.</p>
         <div class="ny-btns">
           <a class="ny-wa" href="https://wa.me/905337356443" target="_blank" rel="noopener">WhatsApp'tan Yaz</a>
           <a class="ny-tel" href="tel:05337356443">Hemen Ara</a>
@@ -2038,10 +2467,10 @@
       // Açılış mesajı (oturum başına bir kez)
       var ov = document.getElementById('ny-overlay');
       var seen = false;
-      try { seen = sessionStorage.getItem('nySeen') === '1'; } catch (e) {}
+      try { seen = sessionStorage.getItem('nySeen') === '1'; } catch (e) { }
       function closeNy() {
         ov.classList.remove('ny-show');
-        try { sessionStorage.setItem('nySeen', '1'); } catch (e) {}
+        try { sessionStorage.setItem('nySeen', '1'); } catch (e) { }
       }
       if (!seen || force) setTimeout(function () { ov.classList.add('ny-show'); }, 800);
       document.getElementById('ny-close').addEventListener('click', closeNy);
