@@ -1,0 +1,1988 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Ev ve iş yerlerinde etkili böcek ilaçlama hizmetleri sunan uzman ekiplerimizle, böcek sorunlarınızı kalıcı olarak çözüyoruz. Güvenilir ve çevre dostu yöntemlerimizle yaşam alanlarınızı sağlıklı hale getiriyoruz. Hemen bize ulaşın ve böceklerle mücadelede profesyonel yardım alın." />
+  <title>Çözüm İlaçlama</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@100;200;300;400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous" />
+  <link rel="stylesheet" href="css/style.css?v=6.0" />
+  <link rel="stylesheet" href="css/redesign.css?v=1.1" />
+  <style>
+    /* ===== HAŞERE VE BÖCEKLER ===== */
+    section.bugses {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 5rem 0;
+      text-align: center;
+      background: linear-gradient(180deg, #f8fdf9 0%, #ffffff 100%)
+    }
+
+    section.bugses .bg2 {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      opacity: .1;
+      z-index: -1
+    }
+
+    section.bugses .bugses-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+      padding: 0 4rem;
+      max-width: 1300px;
+      margin: 0 auto;
+      gap: 0
+    }
+
+    section.bugses .bugses-content .col-sm-6 {
+      width: 50%;
+      padding: 0 1rem;
+      box-sizing: border-box
+    }
+
+    section.bugses .bugses-content .col-md-4 {
+      width: 33.333%;
+      padding: 0 1rem;
+      box-sizing: border-box
+    }
+
+    section.bugses .bugses-content .card-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 1rem;
+      padding: 4.5rem 1.8rem 2rem 1.8rem;
+      margin: 3rem 0 1.5rem 0;
+      position: relative;
+      background: #fff;
+      border: 1px solid rgba(29, 151, 108, .15);
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(29, 151, 108, .08);
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      transition: all .4s cubic-bezier(.25, .46, .45, .94);
+      overflow: visible
+    }
+
+    section.bugses .bugses-content .card-box:hover {
+      background: linear-gradient(135deg, #1D976C, #0e7a55);
+      border-color: #1D976C;
+      transform: translateY(-10px);
+      box-shadow: 0 20px 50px rgba(29, 151, 108, .25)
+    }
+
+    section.bugses .bugses-content .card-box:hover h2 {
+      color: #fff
+    }
+
+    section.bugses .bugses-content .card-box:hover p {
+      color: rgba(255, 255, 255, .85)
+    }
+
+    section.bugses .bugses-content .card-box:hover .circle {
+      background-color: #fff;
+      border-color: #fff;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, .15);
+      transform: translateX(50%) scale(1.1)
+    }
+
+    section.bugses .bugses-content .card-box .circle {
+      width: 104px;
+      height: 104px;
+      border: 3px solid rgba(29, 151, 108, .22);
+      background-color: #fff;
+      border-radius: 50%;
+      position: absolute;
+      right: 50%;
+      top: -52px;
+      transform: translateX(50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: all .4s cubic-bezier(.25, .46, .45, .94);
+      box-shadow: 0 5px 15px rgba(29, 151, 108, .12)
+    }
+
+    section.bugses .bugses-content .card-box .circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block
+    }
+
+    section.bugses .bugses-content .card-box .circle img.bug-contain {
+      width: 88%;
+      height: 88%;
+      object-fit: contain;
+      border-radius: 50%
+    }
+
+    section.bugses .bugses-content .card-box .circle img.pire-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 50%;
+      transform: scale(1.08)
+    }
+
+    section.bugses .bugses-content .card-box h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1a3a2a;
+      margin: 0;
+      transition: color .3s ease
+    }
+
+    section.bugses .bugses-content .card-box p {
+      font-family: 'Poppins', sans-serif;
+      font-size: .9rem;
+      font-weight: 300;
+      color: #6b7c74;
+      line-height: 1.6;
+      margin: 0;
+      transition: color .3s ease
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      display: block !important;
+      background: #0e3023 !important;
+      padding: 5rem 4rem 2rem 4rem !important;
+      color: #fff !important;
+      border-top: 4px solid #1D976C !important
+    }
+
+    footer a {
+      text-decoration: none;
+      transition: all .3s ease
+    }
+
+    footer .footer-container {
+      display: flex !important;
+      justify-content: space-between !important;
+      gap: 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-bottom: 3rem
+    }
+
+    footer .footer-container .footer-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem
+    }
+
+    footer .footer-container .footer-col.brand-col {
+      flex: 1.4
+    }
+
+    footer .footer-container .footer-col .footer-brand {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.6rem;
+      color: #fff;
+      letter-spacing: .05em;
+      margin: 0
+    }
+
+    footer .footer-container .footer-col .footer-slogan {
+      font-family: 'Poppins', sans-serif;
+      color: #a4c5b8;
+      font-size: .95rem;
+      line-height: 1.6;
+      margin: 0
+    }
+
+    footer .footer-container .footer-col .footer-socials {
+      display: flex;
+      gap: .8rem;
+      margin-top: .5rem
+    }
+
+    footer .footer-container .footer-col .footer-socials a {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(29, 151, 108, .1);
+      border: 1px solid rgba(29, 151, 108, .3);
+      color: #93F9B9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem
+    }
+
+    footer .footer-container .footer-col .footer-socials a:hover {
+      background: #1D976C;
+      color: #fff;
+      border-color: #1D976C;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(29, 151, 108, .3)
+    }
+
+    footer .footer-container .footer-col h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #fff !important;
+      margin: 0 0 .5rem 0;
+      position: relative;
+      padding-bottom: .6rem
+    }
+
+    footer .footer-container .footer-col h4::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 35px;
+      height: 2.5px;
+      background-color: #1D976C;
+      border-radius: 2px
+    }
+
+    footer .footer-container .footer-col ul {
+      display: flex;
+      flex-direction: column;
+      gap: .8rem;
+      list-style: none !important;
+      padding: 0 !important;
+      margin: 0 !important
+    }
+
+    footer .footer-container .footer-col ul li {
+      list-style: none !important
+    }
+
+    footer .footer-container .footer-col ul li a {
+      font-family: 'Poppins', sans-serif;
+      color: #a4c5b8 !important;
+      font-size: .95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      border-bottom: none
+    }
+
+    footer .footer-container .footer-col ul li a i {
+      font-size: .8rem;
+      transition: transform .3s ease;
+      background: none !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      color: #1D976C !important;
+      margin: 0 !important;
+      width: auto !important;
+      height: auto !important
+    }
+
+    footer .footer-container .footer-col ul li a:hover {
+      color: #fff !important
+    }
+
+    footer .footer-container .footer-col ul li a:hover i {
+      transform: translateX(4px);
+      color: #93F9B9 !important
+    }
+
+    footer .footer-container .footer-col .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem
+    }
+
+    footer .footer-container .footer-col .contact-items .contact-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start
+    }
+
+    footer .footer-container .footer-col .contact-items .contact-item i {
+      font-size: 1.05rem;
+      color: #fff !important;
+      background-color: #1D976C !important;
+      width: 36px !important;
+      height: 36px !important;
+      border-radius: 8px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(29, 151, 108, .15);
+      margin: 0;
+      padding: 0
+    }
+
+    footer .footer-container .footer-col .contact-items .contact-item a {
+      font-family: 'Poppins', sans-serif;
+      color: #a4c5b8 !important;
+      font-size: .95rem;
+      line-height: 1.5
+    }
+
+    footer .footer-container .footer-col .contact-items .contact-item a:hover {
+      color: #fff !important
+    }
+
+    footer .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      padding-top: 1.8rem;
+      margin-top: 1rem;
+      text-align: center
+    }
+
+    footer .footer-bottom p {
+      font-family: 'Poppins', sans-serif;
+      color: #76978a;
+      font-size: .85rem;
+      margin: 0
+    }
+
+    /* ===== WHATSAPP ===== */
+    .whatsappIconLink {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 999;
+      background-color: #25D366;
+      color: #fff;
+      padding: .8rem 1.2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .8rem;
+      box-shadow: 0 5px 20px rgba(37, 211, 102, .4);
+      transition: all .3s ease;
+      font-weight: 600;
+      font-size: 1rem
+    }
+
+    .whatsappIconLink:hover {
+      background-color: #20BA5A;
+      transform: scale(1.1);
+      box-shadow: 0 8px 25px rgba(37, 211, 102, .6);
+      color: #fff
+    }
+
+    .whatsappIconLink i {
+      font-size: 1.3rem
+    }
+
+    .whatsappIconLink span {
+      font-size: .95rem
+    }
+
+    /* ===== SCROLL BUTTON ===== */
+    button#scrollButton {
+      border: 2px solid #1D976C;
+      outline: 0;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: #fff;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, .1);
+      color: #1D976C;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: fixed;
+      bottom: 6rem;
+      right: 2rem;
+      z-index: 999;
+      transition: all .3s ease
+    }
+
+    button#scrollButton:hover {
+      cursor: pointer;
+      background-color: #1D976C;
+      color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(29, 151, 108, .3)
+    }
+
+    button#scrollButton i {
+      font-size: 1.5rem;
+      color: inherit
+    }
+
+    /* ===== CONTACT MODAL ===== */
+    .contact-modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, .5)
+    }
+
+    .contact-modal.show {
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .modal-content {
+      background-color: #fff;
+      padding: 3rem;
+      border-radius: 1rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+      max-width: 500px;
+      width: 90%;
+      position: relative
+    }
+
+    .modal-content h2 {
+      color: #1D976C;
+      margin-bottom: 1rem;
+      font-size: 2rem
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #1D976C;
+      transition: all .3s ease
+    }
+
+    .close-btn:hover {
+      transform: scale(1.2);
+      color: #156849
+    }
+
+    .contact-options {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem
+    }
+
+    .contact-option {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.5rem;
+      border: 2px solid #1D976C;
+      border-radius: .8rem;
+      text-decoration: none;
+      transition: all .3s ease;
+      background: rgba(29, 151, 108, .05)
+    }
+
+    .contact-option:hover {
+      background: #1D976C;
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(29, 151, 108, .3)
+    }
+
+    .contact-option:hover i,
+    .contact-option:hover span {
+      color: #fff
+    }
+
+    .contact-option i {
+      font-size: 2rem;
+      color: #1D976C;
+      flex-shrink: 0
+    }
+
+    .contact-option span {
+      font-weight: 600;
+      color: #1D976C;
+      font-size: 1.1rem
+    }
+
+    .contact-option p {
+      margin: 0;
+      color: grey;
+      font-size: .9rem
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media screen and (max-width:992px) {
+      footer {
+        padding: 4rem 2rem 2rem 2rem !important
+      }
+
+      footer .footer-container {
+        flex-direction: column !important;
+        gap: 3rem;
+        align-items: center;
+        text-align: center
+      }
+
+      footer .footer-container .footer-col {
+        align-items: center;
+        text-align: center;
+        width: 100%
+      }
+
+      footer .footer-container .footer-col h4::after {
+        left: 50%;
+        transform: translateX(-50%)
+      }
+
+      footer .footer-container .footer-col ul li a {
+        justify-content: center
+      }
+
+      footer .footer-container .footer-col .contact-items {
+        align-items: center
+      }
+
+      footer .footer-container .footer-col .contact-items .contact-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: .5rem
+      }
+
+      section.bugses .bugses-content {
+        padding: 0 2rem
+      }
+
+      section.bugses .bugses-content .col-md-4 {
+        width: 50%
+      }
+    }
+
+    @media screen and (max-width:600px) {
+      .whatsappIconLink {
+        padding: .6rem 1rem;
+        gap: .6rem;
+        bottom: 80px;
+        right: 1rem;
+        font-size: .85rem
+      }
+
+      button#scrollButton {
+        bottom: 140px;
+        right: 1rem;
+        width: 40px;
+        height: 40px
+      }
+
+      section.bugses {
+        padding: 3rem 0
+      }
+
+      section.bugses .bugses-content {
+        padding: 0 1rem
+      }
+
+      section.bugses .bugses-content .col-sm-6,
+      section.bugses .bugses-content .col-md-4 {
+        width: 100%
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="sh" id="siteHeader">
+    <div class="sh-in">
+      <a class="sh-logo" href="#">
+        <img src="images/ilaclamaResimler/logo-1.png" alt="Çözüm İlaçlama" />
+        <span class="sh-logo-sep" aria-hidden="true"></span>
+        <img src="images/bgImages/cozum-watermark.png" alt="Uşak Çözüm İlaçlama" class="sh-logo-badge" />
+      </a>
+      <nav class="sh-nav" id="shNav" aria-label="Ana menü">
+        <a href="#aboutus">Hakkımızda</a>
+        <a href="#services">Hizmetlerimiz</a>
+        <a href="#bugses">Haşereler ve Böcekler</a>
+        <a href="#references">Referanslarımız</a>
+        <a href="#google-reviews">Google Yorumları</a>
+        <a href="#faq">SSS</a>
+        <a href="javascript:void(0);" onclick="openContactModal()" class="sh-m"><i class="bi bi-telephone"></i>&nbsp;Bize Ulaşın</a>
+      </nav>
+      <a class="sh-cta" href="javascript:void(0);" onclick="openContactModal()"><i class="bi bi-telephone"></i><span>Bize Ulaşın</span></a>
+      <button class="sh-burger" id="shBurger" type="button" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="shNav"><span></span><span></span><span></span></button>
+    </div>
+    <div class="sh-bar" id="shBar"></div>
+  </header>
+
+  <section class="hx sx" id="hx">
+    <div class="hx-in" id="hx-in">
+      <h1>ÇÖZÜM İLAÇLAMA <span>OLARAK</span></h1>
+      <p class="hx-p">Haşereleri ortadan kaldırıyoruz.</p>
+      <h2 id="animated-places" class="animated-box" style="transition: opacity 0.4s ease-in-out">EVLER</h2>
+      <div class="hx-btns">
+        <a class="hx-btn hx-b1" href="tel:05337356443"><i class="bi bi-telephone"></i> Hemen Ara</a>
+        <a class="hx-btn hx-b2" href="https://wa.me/905337356443" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+      </div>
+      <div class="hx-chips">
+        <span><i class="bi bi-patch-check-fill"></i> Sağlık Bakanlığı onaylı</span>
+        <span><i class="bi bi-shield-check"></i> Kokusuz ve güvenli</span>
+        <span><i class="bi bi-clock-history"></i> 7/24 hızlı hizmet</span>
+      </div>
+      <a href="#aboutus" class="hx-dn" aria-label="Aşağı kaydır"><i class="bi bi-arrow-down"></i></a>
+    </div>
+  </section>
+
+  <section id="aboutus" class="ab sx">
+    <div class="wrap">
+      <div class="sec-head" data-aos="fade-up">
+        <h2>Neden Bizi Seçmelisiniz?</h2>
+        <p>Son teknoloji ekipmanlarımızla doğaya ve evcil hayvanlarınıza zarar vermeden, hızlı haşere temizleme tekniklerimizle tek seferde sonuca ulaşıyoruz.</p>
+      </div>
+
+      <div class="cmp" data-aos="fade-up">
+        <div class="cmp-col cmp-home">
+          <h3><i class="bi bi-house-heart"></i> Ev ve Yaşam Alanları İçin</h3>
+          <ul>
+            <li><i class="bi bi-check-circle-fill"></i> Çocuklar ve evcil hayvanlar için güvenli formül</li>
+            <li><i class="bi bi-check-circle-fill"></i> Kokusuz, leke bırakmayan ve hızlı kuruyan uygulama</li>
+            <li><i class="bi bi-check-circle-fill"></i> Evden ayrılmaya gerek kalmadan günlük yaşama devam</li>
+            <li><i class="bi bi-check-circle-fill"></i> Tek uygulamada kalıcı ve garantili çözüm</li>
+            <li><i class="bi bi-check-circle-fill"></i> Aynı gün keşif ve 7/24 kesintisiz destek</li>
+            <li><i class="bi bi-check-circle-fill"></i> Şeffaf fiyatlandırma, sürpriz ek maliyet yok</li>
+          </ul>
+        </div>
+        <div class="cmp-col cmp-yes">
+          <h3><i class="bi bi-building-check"></i> İşletmeler ve Kurumlar İçin</h3>
+          <ul>
+            <li><i class="bi bi-check-circle-fill"></i> Gıda güvenliği (HACCP) ve mevzuata tam uyum</li>
+            <li><i class="bi bi-check-circle-fill"></i> Sağlık Bakanlığı ve DSÖ (WHO) onaylı biyosidal ürünler</li>
+            <li><i class="bi bi-check-circle-fill"></i> Periyodik kontrol, takip ve resmi raporlama desteği</li>
+            <li><i class="bi bi-check-circle-fill"></i> Mesai saatlerini ve üretimi aksatmayan planlama</li>
+            <li><i class="bi bi-check-circle-fill"></i> Depo, mutfak ve dış alanlarda entegre koruma</li>
+            <li><i class="bi bi-check-circle-fill"></i> Denetimlere hazır, belgeli ve garantili hizmet</li>
+          </ul>
+        </div>
+        <div class="cmp-cta"><a href="javascript:void(0);" onclick="openContactModal()">Bize Ulaşın <i class="bi bi-chevron-right"></i></a></div>
+      </div>
+
+      <div class="ab-grid">
+        <div class="ab-txt" data-aos="fade-up">
+          <h2>Hakkımızda</h2>
+          <p class="ab-lead">Sağlığınızı, evinizi ve işletmenizi bilimsel ve güvenli yöntemlerle koruyoruz.</p>
+          <p>Çözüm İlaçlama olarak; insan sağlığını, çevre dengesini ve evcil hayvanlarımızın güvenliğini ön planda tutan profesyonel haşere kontrol çözümleri sunuyoruz.</p>
+          <p>Dünya Sağlık Örgütü (WHO) ve Sağlık Bakanlığı onaylı, hedef dışı canlılara zarar vermeyen yeni nesil biyosidal ürünlerimizle yaşam alanlarınızı istilalardan tamamen arındırıyoruz.</p>
+          <p class="ab-hl"><i class="bi bi-clock-history"></i><span>Uzman kadromuzla 7/24 kesintisiz, garantili ve güvenli ilaçlama desteği sağlıyoruz.</span></p>
+        </div>
+        <div data-aos="fade-up">
+          <div class="ab-stats">
+            <div><b>5.0</b><span>Google puanı</span></div>
+            <div><b>7/24</b><span>Hızlı destek</span></div>
+            <div><b>%100</b><span>Garantili hizmet</span></div>
+          </div>
+          <div class="vm">
+            <div class="vm-card"><div class="vm-ic"><i class="bi bi-eye"></i></div><div><h3>Vizyonumuz</h3><p>Uşak ve çevresinde güvenli, çevre dostu ve ölçülebilir haşere kontrolünde ilk akla gelen marka olmak.</p></div></div>
+            <div class="vm-card"><div class="vm-ic"><i class="bi bi-bullseye"></i></div><div><h3>Misyonumuz</h3><p>Ev ve işletmeleri uzman ekip ve onaylı ürünlerle tek uygulamada kalıcı çözüme kavuşturmak; her işi şeffaf bilgilendirme ve garantiyle teslim etmek.</p></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ab-feat" data-aos="fade-up">
+        <div><i class="bi bi-lightning-charge"></i><h3>Hızlı ve Garantili Çözüm</h3><p>Günlük yaşamınızı veya ticari faaliyetlerinizi aksatmadan en kısa sürede kalıcı hijyen sağlıyoruz.</p></div>
+        <div><i class="bi bi-bullseye"></i><h3>Tek Seferde Kesin Sonuç</h3><p>Yeni nesil formülasyonlarla haşere ve kemirgen istilalarını kaynağında bitiriyoruz.</p></div>
+        <div><i class="bi bi-award"></i><h3>Bakanlık ve DSÖ Onaylı</h3><p>Tüm biyosidal ürünlerimiz Sağlık Bakanlığı ve WHO onaylı, uluslararası standartlardadır.</p></div>
+        <div><i class="bi bi-tree"></i><h3>Çevre ve Evcil Dostu</h3><p>Doğaya, bitkilere ve evcil dostlarımıza zarar vermeyen ürünler tercih ediyoruz.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services sx" id="services">
+    <div class="div-title">
+      <h3>
+        <i class="bi bi-chevron-double-left"></i>Hizmetlerimiz<i class="bi bi-chevron-double-right"></i>
+      </h3>
+      <p>
+        Her türlü böcek ve haşerelere karşı son teknoloji ekipmanlarımız ile
+        sürecimizi tamamlamaktayız
+      </p>
+    </div>
+    <div class="services-places">
+      <div class="places-track">
+        <div class="places-list">
+          <span><i class="bi bi-house-door"></i> EV</span>
+          <span><i class="bi bi-briefcase"></i> İŞ YERLERİ</span>
+          <span><i class="bi bi-mortarboard"></i> OKUL</span>
+          <span><i class="bi bi-book"></i> EĞİTİM KURUMLARI</span>
+          <span><i class="bi bi-buildings"></i> SITE VE APARTMANLAR</span>
+          <span><i class="bi bi-cart3"></i> MARKET</span>
+          <span><i class="bi bi-building"></i> OTEL</span>
+          <span><i class="bi bi-bag"></i> AVM</span>
+          <span><i class="bi bi-shop"></i> FIRIN</span>
+          <span><i class="bi bi-cup-hot"></i> CAFE</span>
+        </div>
+        <!-- Duplicate for infinite seamless scroll -->
+        <div class="places-list">
+          <span><i class="bi bi-house-door"></i> EV</span>
+          <span><i class="bi bi-briefcase"></i> İŞ YERLERİ</span>
+          <span><i class="bi bi-mortarboard"></i> OKUL</span>
+          <span><i class="bi bi-book"></i> EĞİTİM KURUMLARI</span>
+          <span><i class="bi bi-buildings"></i> SITE VE APARTMANLAR</span>
+          <span><i class="bi bi-cart3"></i> MARKET</span>
+          <span><i class="bi bi-building"></i> OTEL</span>
+          <span><i class="bi bi-bag"></i> AVM</span>
+          <span><i class="bi bi-shop"></i> FIRIN</span>
+          <span><i class="bi bi-cup-hot"></i> CAFE</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="srv-wrap" data-aos="fade-up">
+      <div class="srv-grid">
+        <article class="srv-card">
+          <div class="srv-top">
+            <span class="srv-ic"><i class="bi bi-house-heart"></i></span>
+            <span class="srv-tag">Konut &amp; Apartman</span>
+          </div>
+          <h4>Ev ve Yaşam Alanı İlaçlama</h4>
+          <p>Daire, müstakil ev ve site ortak alanlarında çocuklara ve evcil dostlarınıza zarar vermeyen ürünlerle kalıcı hijyen sağlıyoruz.</p>
+        </article>
+
+        <article class="srv-card">
+          <div class="srv-top">
+            <span class="srv-ic"><i class="bi bi-building-check"></i></span>
+            <span class="srv-tag">HACCP Uyumlu</span>
+          </div>
+          <h4>İş Yeri &amp; Ticari Pest Kontrol</h4>
+          <p>Restoran, kafe, fırın, market, otel ve üretim tesisleri için mevzuata uygun periyodik kontrol ve raporlama sunuyoruz.</p>
+        </article>
+
+        <article class="srv-card">
+          <div class="srv-top">
+            <span class="srv-ic"><i class="bi bi-droplet-half"></i></span>
+            <span class="srv-tag">Kokusuz Formül</span>
+          </div>
+          <h4>Kokusuz Jel ve Sıvı Uygulama</h4>
+          <p>Evinizden ayrılmanıza gerek kalmadan mutfak, dolap arkası ve nemli bölgelerde nokta atışı, leke bırakmayan uygulama yapıyoruz.</p>
+        </article>
+
+        <article class="srv-card">
+          <div class="srv-top">
+            <span class="srv-ic"><i class="bi bi-wind"></i></span>
+            <span class="srv-tag">ULV Teknolojisi</span>
+          </div>
+          <h4>ULV Soğuk Sisleme &amp; Dezenfeksiyon</h4>
+          <p>Mikron düzeyindeki sisleme cihazlarımızla en dar çatlaklara ve yüksek tavanlı depolara kadar ulaşarak tam koruma sağlıyoruz.</p>
+        </article>
+
+        <article class="srv-card">
+          <div class="srv-top">
+            <span class="srv-ic"><i class="bi bi-shield-shaded"></i></span>
+            <span class="srv-tag">Dış Bariyer</span>
+          </div>
+          <h4>Kemirgen ve Bahçe İlaçlama</h4>
+          <p>Bahçe, veranda, bodrum ve çevre hatlarında güvenli yem istasyonları ve bariyer uygulamasıyla zararlıları içeri girmeden durduruyoruz.</p>
+        </article>
+
+        <article class="srv-card">
+          <div class="srv-top">
+            <span class="srv-ic"><i class="bi bi-lightning-charge"></i></span>
+            <span class="srv-tag">7/24 Destek</span>
+          </div>
+          <h4>Hızlı Keşif ve Acil Müdahale</h4>
+          <p>Uşak ve çevresinde aynı gün ücretsiz ön değerlendirme, haşere türüne özel yöntem seçimi ve garantili uygulama desteği veriyoruz.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="pro" data-aos="fade-up">
+      <div class="sec-head"><h2>Neden Profesyonel İlaçlama?</h2></div>
+      <div class="pro-grid">
+        <div class="pro-card"><i class="bi bi-shield-check"></i><h4>Sağlık ve Hijyen Koruması</h4><p>Haşereler; dizanteri, tifo, kolera ve sıtma gibi birçok ciddi hastalığın taşıyıcısıdır. Profesyonel ilaçlama, ailenizin ve çalışanlarınızın sağlığını güvence altına alır.</p></div>
+        <div class="pro-card"><i class="bi bi-patch-check"></i><h4>Sağlık Bakanlığı Onaylı &amp; Güvenli</h4><p>Bilinçsiz ve lisanssız yapılan ilaçlamalar ciddi zehirlenmelere yol açabilir. Biz, Sağlık Bakanlığı onaylı ve insan sağlığına zararsız özel etken maddeler kullanıyoruz.</p></div>
+        <div class="pro-card"><i class="bi bi-house-gear"></i><h4>Maddi Hasarların Önlenmesi</h4><p>Kemirgenler ve böcekler elektrik kablolarını kemirerek yangın riski oluşturur, ahşap yapılara ve yalıtım malzemelerine zarar vererek büyük maddi hasarlara neden olur.</p></div>
+      </div>
+    </div>
+
+    <div class="process" id="process">
+      <div class="wrap">
+        <div class="sec-head" data-aos="fade-up">
+          <h2>Nasıl Çalışıyoruz?</h2>
+          <p>Keşiften garantiye kadar her adım şeffaf ve planlı ilerler.</p>
+        </div>
+        <ol class="steps" data-aos="fade-up">
+          <li><span class="st-n">1</span><i class="bi bi-search"></i><h3>Keşif ve Analiz</h3><p>Uzman ekibimiz mekânı inceler, haşere türünü ve istila kaynağını belirler.</p></li>
+          <li><span class="st-n">2</span><i class="bi bi-clipboard2-check"></i><h3>Planlama</h3><p>Mekâna ve türe uygun, Bakanlık onaylı ürün ve yöntem seçilir.</p></li>
+          <li><span class="st-n">3</span><i class="bi bi-droplet-half"></i><h3>Uygulama</h3><p>Kokusuz, insan ve evcil hayvan dostu ürünlerle günlük yaşamınızı aksatmadan uygulama yapılır.</p></li>
+          <li><span class="st-n">4</span><i class="bi bi-patch-check"></i><h3>Takip ve Garanti</h3><p>Sonuç kontrol edilir, garantili hizmetle desteğimiz devam eder.</p></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="gal" data-aos="fade-up">
+      <div class="gal-main" id="galMain">
+        <img id="carouselImage" src="images/ilaclamaResimler/mutfak_ilaclama.jpg" title="uşak çözüm ilaçlama" alt="uşak çözüm ilaçlama" />
+        <span id="imageCounter" class="gal-badge">1 / 10</span>
+        <button class="gal-btn gal-l" id="prevBtn" type="button" aria-label="Önceki resim"><i class="bi bi-chevron-left"></i></button>
+        <button class="gal-btn gal-r" id="nextBtn" type="button" aria-label="Sonraki resim"><i class="bi bi-chevron-right"></i></button>
+      </div>
+      <div class="gal-thumbs" id="galThumbs" role="tablist" aria-label="Fotoğraf küçük resimleri"></div>
+    </div>
+  </section>
+
+  <section class="bugses sx" id="bugses">
+    <div class="div-title">
+      <h3>
+        <i class="bi bi-chevron-double-left"></i>Haşere ve Böcekler<i class="bi bi-chevron-double-right"></i>
+      </h3>
+      <p>
+        Her türlü böcek ve haşerelere karşı son teknoloji ekipmanlarımız ile
+        sürecimizi tamamlamaktayız
+      </p>
+    </div>
+    <div class="bugses-content">
+      <div class="col-sm-6 col-md-4">
+        <a href="https://tr.wikipedia.org/wiki/Kene" target="_blank" class="card-box" data-aos="fade-up">
+          <div class="circle">
+            <img src="images/bugs/kene-white-bg.jpg" title="kene" alt="kene" />
+          </div>
+          <h2>Kene</h2>
+          <p>
+            Deriye yapışır, kan emerek hastalık taşıyabilir, Lyme hastalığı,
+            kene ensefaliti gibi ciddi sağlık sorunlarına yol açabilirler.
+          </p>
+        </a>
+      </div>
+      <div class="col-sm-6 col-md-4">
+        <a href="https://tr.wikipedia.org/wiki/Hamam_b%C3%B6ce%C4%9Fi" target="_blank" class="card-box"
+          data-aos="fade-up">
+          <div class="circle">
+            <img src="images/bugs/hamambocegi.jpg" title="hamam böceği" alt="hamam böceği" class="bug-contain" />
+          </div>
+          <h2>Hamam Böceği</h2>
+          <p>
+            Astım, alerjik reaksiyonlar, gıda kirliliği ve solunum yolu
+            enfeksiyonlarına neden olabilen böceklerdendir.
+          </p>
+        </a>
+      </div>
+      <div class="col-sm-6 col-md-4">
+        <a href="https://tr.wikipedia.org/wiki/Kara_sinek" target="_blank" class="card-box" data-aos="fade-up">
+          <div class="circle">
+            <img src="images/bugs/black-fly.jpeg" title="sinek" alt="sinek" />
+          </div>
+          <h2>Kara Sinek</h2>
+          <p>
+            Mikropları taşıyarak gıda kontaminasyonuna, enfeksiyonlara ve göz
+            hastalıklarına neden olabilirler.
+          </p>
+        </a>
+      </div>
+      <div class="col-sm-6 col-md-4">
+        <a href="https://tr.wikipedia.org/wiki/Pire" target="_blank" class="card-box" data-aos="fade-up">
+          <div class="circle">
+            <img src="images/bugs/pire-yeni.png" title="pire" alt="pire" class="pire-img" />
+          </div>
+          <h2>Pire</h2>
+          <p>
+            Kaşıntılı ısırıklar, deri enfeksiyonları, alerjik reaksiyonlar ve
+            pire ısırığı ateşi gibi sorunlara yol açabilen haşerelerdendir.
+          </p>
+        </a>
+      </div>
+      <div class="col-sm-6 col-md-4">
+        <a href="https://tr.wikipedia.org/wiki/Tahtakurusu" target="_blank" class="card-box" data-aos="fade-up">
+          <div class="circle">
+            <img src="images/bugs/tahtakurusu-white-bg.png" title="tahtakurusu" alt="tahtakurusu" />
+          </div>
+          <h2>Tahtakurusu</h2>
+          <p>
+            Tahtakuruları belirli bazı alerjik reaksiyonlara, döküntülere ve
+            hatta anafilaktik şoka neden olabilen ısırıklarıyla ünlü
+            haşerelerdendir.
+          </p>
+        </a>
+      </div>
+      <div class="col-sm-6 col-md-4">
+        <a href="https://tr.wikipedia.org/wiki/Fare" target="_blank" class="card-box" data-aos="fade-up">
+          <div class="circle">
+            <img src="images/bugs/white-mouse.png" title="fare ve sıçan" alt="fare ve sıçan" />
+          </div>
+          <h2>Fare ve Sıçan</h2>
+          <p>
+            Salgıladıkları idrar ve dışkıyla hastalıklara, gıda kirliliğine ve
+            elektrik kablolarını kemirerek yangınlara neden olabilirler.
+          </p>
+        </a>
+      </div>
+    </div>
+
+    <img src="images/bgImages/ilaclama3.png" alt="uşak-çözüm-ilaçlama" class="bg2" />
+  </section>
+
+  <section id="references" class="interactive-showcase-section sx" style="--brand-color: #1d976c">
+    <div class="bg-base"></div>
+    <div class="bg-brand-glow" id="pfShowcaseGlow"></div>
+    <div class="bg-mask"></div>
+
+    <div class="showcase-header" data-aos="fade-up">
+      <h2 class="showcase-static-title">Referanslarımız</h2>
+    </div>
+
+    <div class="carousel">
+      <!-- Left Column: Image Deck -->
+      <div class="showcase-left-col" data-aos="fade-up">
+        <div class="img-box" id="pfShowcaseImgBox">
+          <!-- Card 1 (Uşak Belediyesi) -->
+          <div class="img-item active" style="--item-brand-color: #1d976c" data-index="0">
+            <div class="brand-logo-wrap">
+              <img src="images/brands/b1.jpeg" alt="Uşak Belediyesi" class="brand-logo-img" />
+            </div>
+          </div>
+          <!-- Card 2 (Dabbagh Group) -->
+          <div class="img-item next" style="--item-brand-color: #18bc9c" data-index="1">
+            <div class="brand-logo-wrap">
+              <img src="images/brands/b2.jpeg" alt="Dabbagh Group" class="brand-logo-img" />
+            </div>
+          </div>
+          <!-- Card 3 (Anemon Oteller Grubu) -->
+          <div class="img-item hidden-right" style="--item-brand-color: #2c3e50" data-index="2">
+            <div class="brand-logo-wrap">
+              <img src="images/brands/b7.jpeg" alt="Anemon Hotels" class="brand-logo-img" />
+            </div>
+          </div>
+          <!-- Card 4 (ChocoLabs Kafe) -->
+          <div class="img-item hidden-right" style="--item-brand-color: #3498db" data-index="3">
+            <div class="brand-logo-wrap">
+              <img src="images/brands/b11.jpg" alt="Chocolabs Coffe" class="brand-logo-img" />
+            </div>
+          </div>
+          <!-- Card 5 (Mutfak Kafe) -->
+          <div class="img-item hidden-right" style="--item-brand-color: #e74c3c" data-index="4">
+            <div class="brand-logo-wrap">
+              <img src="images/brands/b6.jpeg" alt="Mutfak Cafe" class="brand-logo-img" />
+            </div>
+          </div>
+          <!-- Card 6 (Lumberjack Cafe) -->
+          <div class="img-item hidden-right" style="--item-brand-color: #9b59b6" data-index="5">
+            <div class="brand-logo-wrap">
+              <img src="images/brands/b9.jpeg" alt="Lumberjack Cafe" class="brand-logo-img" />
+            </div>
+          </div>
+          <!-- Card 7 (Sheraton Hotels) -->
+          <div class="img-item hidden-right" style="--item-brand-color: #f1c40f" data-index="6">
+            <div class="brand-logo-wrap">
+              <img src="images/brands/b10.png" alt="Sheraton Hotel" class="brand-logo-img" />
+            </div>
+          </div>
+          <!-- Card 8 (Soulmate Coffee) -->
+          <div class="img-item hidden-right" style="--item-brand-color: #e67e22" data-index="7">
+            <div class="brand-logo-wrap">
+              <img src="images/brands/b12.png" alt="Soulmate Cafe" class="brand-logo-img" />
+            </div>
+          </div>
+          <!-- Card 9 (Espressolab Türkiye) -->
+          <div class="img-item hidden-right" style="--item-brand-color: #1abc9c" data-index="8">
+            <div class="brand-logo-wrap">
+              <img src="images/brands/b14.jpg" alt="EspressoLab Cafe" class="brand-logo-img" />
+            </div>
+          </div>
+          <!-- Card 10 (Koala Coffee) -->
+          <div class="img-item hidden-right" style="--item-brand-color: #d35400" data-index="9">
+            <div class="brand-logo-wrap">
+              <img src="images/brands/b15.png" alt="Koala Cafe" class="brand-logo-img" />
+            </div>
+          </div>
+          <!-- Card 11 (TreeHouse Coffee) -->
+          <div class="img-item hidden-right" style="--item-brand-color: #27ae60" data-index="10">
+            <div class="brand-logo-wrap">
+              <img src="images/brands/b13.jpg" alt="TreeHouse Cafe" class="brand-logo-img" />
+            </div>
+          </div>
+          <!-- Card 12 (Kanyon Hayvancılık) -->
+          <div class="img-item prev" style="--item-brand-color: #2980b9" data-index="11">
+            <div class="brand-logo-wrap">
+              <img src="images/brands/b4.jpeg" alt="Kanyon Çiftlik" class="brand-logo-img" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Arrows below deck -->
+        <div class="navigation static-nav">
+          <span class="nav-btn prev-btn" id="pfShowcasePrev">
+            <i class="bi bi-chevron-left"></i>
+          </span>
+          <span class="nav-btn next-btn" id="pfShowcaseNext">
+            <i class="bi bi-chevron-right"></i>
+          </span>
+        </div>
+      </div>
+
+      <!-- Details Info Box -->
+      <div class="info-box" id="pfShowcaseInfoBox" data-aos="fade-up">
+        <!-- Info 1 -->
+        <div class="info-item active" data-index="0">
+          <div class="brand-badge-wrapper">
+            <span class="brand-badge">KAMU SAĞLIĞI VE DESTEK</span>
+          </div>
+          <h2 class="brand-name">Uşak Belediyesi</h2>
+          <p class="brand-desc">
+            Uşak halkının sağlığını korumak adına belediye bünyesindeki tüm
+            kamu alanlarında, çocuk parklarında ve sosyal tesislerde
+            kesintisiz, güvenilir ve %100 çevre dostu haşere kontrolü
+            sağlıyoruz.
+          </p>
+          <a href="javascript:void(0);" onclick="openContactModal()" class="btn brand-btn">Bize Ulaşın</a>
+        </div>
+        <!-- Info 2 -->
+        <div class="info-item inactive" data-index="1">
+          <div class="brand-badge-wrapper">
+            <span class="brand-badge">ENDÜSTRİYEL GÜVENLİK STANDARDI</span>
+          </div>
+          <h2 class="brand-name">Dabbagh Group</h2>
+          <p class="brand-desc">
+            Uluslararası gıda ve tekstil ihracatı yapan sanayi tesislerinde
+            sıfır hata ve sıfır haşere ilkesiyle, üretim hatlarında tam koruma
+            ve üst düzey sanitasyon güvencesi sağlıyoruz.
+          </p>
+          <a href="javascript:void(0);" onclick="openContactModal()" class="btn brand-btn">Bize Ulaşın</a>
+        </div>
+        <!-- Info 3 -->
+        <div class="info-item inactive" data-index="2">
+          <div class="brand-badge-wrapper">
+            <span class="brand-badge">PREMIUM KONAKLAMA HİJYENİ</span>
+          </div>
+          <h2 class="brand-name">Anemon Oteller Grubu</h2>
+          <p class="brand-desc">
+            Otelcilik sektörünün katı hijyen standartlarına uygun olarak, oda
+            ve genel kullanım alanlarında misafirlere yüksek konfor sunan,
+            kokusuz, hızlı ve etkili koruma kalkanı sağlıyoruz.
+          </p>
+          <a href="javascript:void(0);" onclick="openContactModal()" class="btn brand-btn">Bize Ulaşın</a>
+        </div>
+        <!-- Info 4 -->
+        <div class="info-item inactive" data-index="3">
+          <div class="brand-badge-wrapper">
+            <span class="brand-badge">HACCP & GIDA GÜVENLİĞİ</span>
+          </div>
+          <h2 class="brand-name">ChocoLabs Kafe</h2>
+          <p class="brand-desc">
+            Popüler franchise zincirinin mutfak ve servis alanlarında, gıda
+            güvenliği kurallarına (HACCP) tam uyumlu, periyodik ilaçlama ve
+            koruyucu haşere engelleme programı yürütüyoruz.
+          </p>
+          <a href="javascript:void(0);" onclick="openContactModal()" class="btn brand-btn">Bize Ulaşın</a>
+        </div>
+        <!-- Info 5 -->
+        <div class="info-item inactive" data-index="4">
+          <div class="brand-badge-wrapper">
+            <span class="brand-badge">SOSYAL ALAN HİJYENİ</span>
+          </div>
+          <h2 class="brand-name">Mutfak Kafe</h2>
+          <p class="brand-desc">
+            Lezzetli anların paylaşıldığı sosyal alanlarda, misafirlerin
+            konforunu ve sağlığını en ön planda tutan, günlük rutini
+            aksatmayan kokusuz jel ve sıvı pest kontrol desteği veriyoruz.
+          </p>
+          <a href="javascript:void(0);" onclick="openContactModal()" class="btn brand-btn">Bize Ulaşın</a>
+        </div>
+        <!-- Info 6 -->
+        <div class="info-item inactive" data-index="5">
+          <div class="brand-badge-wrapper">
+            <span class="brand-badge">DOĞAL YAŞAM DOSTU KORUMA</span>
+          </div>
+          <h2 class="brand-name">Lumberjack Cafe</h2>
+          <p class="brand-desc">
+            Ahşap ve rustik dekorasyona sahip mekanlarda, ahşabın doğal
+            yapısına ve mobilyalara asla zarar vermeden, tahtakurusu ve diğer
+            zararlılara karşı özel koruma uyguluyoruz.
+          </p>
+          <a href="javascript:void(0);" onclick="openContactModal()" class="btn brand-btn">Bize Ulaşın</a>
+        </div>
+        <!-- Info 7 -->
+        <div class="info-item inactive" data-index="6">
+          <div class="brand-badge-wrapper">
+            <span class="brand-badge">5 YILDIZLI ULUSLARARASI KORUMA</span>
+          </div>
+          <h2 class="brand-name">Sheraton Hotels</h2>
+          <p class="brand-desc">
+            Uluslararası turizm ve konaklama devlerinin gerektirdiği en yüksek
+            düzey biyogüvenlik önlemlerini ve periyodik dezenfeksiyon
+            standartlarını titizlikle Sheraton otellerinde yönetiyoruz.
+          </p>
+          <a href="javascript:void(0);" onclick="openContactModal()" class="btn brand-btn">Bize Ulaşın</a>
+        </div>
+        <!-- Info 8 -->
+        <div class="info-item inactive" data-index="7">
+          <div class="brand-badge-wrapper">
+            <span class="brand-badge">KAHVE KÜLTÜRÜ VE SANİTASYON</span>
+          </div>
+          <h2 class="brand-name">Soulmate Coffee</h2>
+          <p class="brand-desc">
+            Yoğun insan sirkülasyonunun olduğu lezzet duraklarında, kahve
+            aromalarını etkilemeyen, tamamen kokusuz ve hedef dışı canlılara
+            zararsız modern ilaçlama teknikleri kullanıyoruz.
+          </p>
+          <a href="javascript:void(0);" onclick="openContactModal()" class="btn brand-btn">Bize Ulaşın</a>
+        </div>
+        <!-- Info 9 -->
+        <div class="info-item inactive" data-index="8">
+          <div class="brand-badge-wrapper">
+            <span class="brand-badge">PREMIUM SANİTASYON DÜZEYİ</span>
+          </div>
+          <h2 class="brand-name">Espressolab Türkiye</h2>
+          <p class="brand-desc">
+            Dünya çapında hizmet sunan kahve devinin yüksek hijyen
+            prosedürlerini başarıyla uygulayarak, depolama ve sunum
+            alanlarında tam kapsamlı haşere engelleme kalkanı sağlıyoruz.
+          </p>
+          <a href="javascript:void(0);" onclick="openContactModal()" class="btn brand-btn">Bize Ulaşın</a>
+        </div>
+        <!-- Info 10 -->
+        <div class="info-item inactive" data-index="9">
+          <div class="brand-badge-wrapper">
+            <span class="brand-badge">GÜVENLİ SOSYALLEŞME ALANLARI</span>
+          </div>
+          <h2 class="brand-name">Koala Coffee</h2>
+          <p class="brand-desc">
+            Sıcak buluşma noktalarında misafirlerin sağlığını koruma odağıyla,
+            mikrop taşıyıcı sinek ve haşerelere karşı anında etki gösteren ve
+            uzun süre koruyan bariyer ilaçlama yapıyoruz.
+          </p>
+          <a href="javascript:void(0);" onclick="openContactModal()" class="btn brand-btn">Bize Ulaşın</a>
+        </div>
+        <!-- Info 11 -->
+        <div class="info-item inactive" data-index="10">
+          <div class="brand-badge-wrapper">
+            <span class="brand-badge">DIŞ ORTAM BİYOLOJİK MÜCADELE</span>
+          </div>
+          <h2 class="brand-name">TreeHouse Coffee</h2>
+          <p class="brand-desc">
+            Açık hava, bahçe ve veranda gibi doğayla içiçe alanlarda; kene,
+            sivrisinek, pire ve arı gibi dış ortam zararlılarına karşı hedef
+            odaklı biyolojik kontrol yürütüyoruz.
+          </p>
+          <a href="javascript:void(0);" onclick="openContactModal()" class="btn brand-btn">Bize Ulaşın</a>
+        </div>
+        <!-- Info 12 -->
+        <div class="info-item inactive" data-index="11">
+          <div class="brand-badge-wrapper">
+            <span class="brand-badge">ÇİFTLİK VE BİYOGÜVENLİK YÖNETİMİ</span>
+          </div>
+          <h2 class="brand-name">Kanyon Hayvancılık</h2>
+          <p class="brand-desc">
+            Hayvansal gıda üretimi ve çiftlik tesislerinde verimliliği
+            doğrudan etkileyen sinek, kemirgen ve parazit istilalarını önleyen
+            entegre tesis pest kontrol yönetimini sağlıyoruz.
+          </p>
+          <a href="javascript:void(0);" onclick="openContactModal()" class="btn brand-btn">Bize Ulaşın</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Google Yorumlarımız Section -->
+  <section id="google-reviews" class="google-reviews-section sx" data-aos="fade-up">
+    <!-- Decorative Background Glows -->
+    <div class="gr-bg-glow gr-bg-glow-1"></div>
+    <div class="gr-bg-glow gr-bg-glow-2"></div>
+
+    <div class="container">
+      <!-- Header -->
+      <div class="gr-header">
+        <div class="gr-badge">
+          <span class="gr-badge-dot"></span>
+          <i class="bi bi-patch-check-fill"></i>
+          <span>%100 DOĞRULANMIŞ MÜŞTERİ DENEYİMİ</span>
+        </div>
+
+        <div class="gr-logo-title">
+          <span class="google-brand">
+            <span class="g1">G</span><span class="o1">o</span><span class="o2">o</span><span class="g2">g</span><span
+              class="l">l</span><span class="e">e</span>
+          </span>
+          <span class="title-text">YORUMLARIMIZ</span>
+        </div>
+
+        <div class="gr-title-accent">
+          <span class="accent-line"></span>
+          <span class="accent-icon"><i class="bi bi-star-fill"></i></span>
+          <span class="accent-line"></span>
+        </div>
+
+        <p class="gr-subtitle">Müşterilerimizin Gerçek Deneyimleri ve Geri Bildirimleri</p>
+        <p class="gr-sub-desc">Uşak ve çevresinde yüzlerce haneye ve işletmeye sunduğumuz garantili ilaçlama
+          hizmetimizin müşteri geri bildirimleri</p>
+      </div>
+
+      <!-- Highlights & Rating Bar -->
+      <div class="gr-stats-bar">
+        <div class="gr-stat-card">
+          <div class="gr-stat-icon google-icon-wrap">
+            <i class="bi bi-google"></i>
+          </div>
+          <div class="gr-stat-info">
+            <div class="gr-stat-value">
+              <span class="num">5.0</span>
+              <span class="stars">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+              </span>
+            </div>
+            <span class="gr-stat-label">Google Haritalar Puanı</span>
+          </div>
+        </div>
+
+        <div class="gr-stat-card">
+          <div class="gr-stat-icon verified-icon-wrap">
+            <i class="bi bi-shield-check"></i>
+          </div>
+          <div class="gr-stat-info">
+            <div class="gr-stat-value">
+              <span class="num">%100</span>
+              <span class="badge-tag">Garantili</span>
+            </div>
+            <span class="gr-stat-label">Müşteri Memnuniyeti</span>
+          </div>
+        </div>
+
+        <div class="gr-stat-card gr-cta-card">
+          <div class="gr-stat-icon review-icon-wrap">
+            <i class="bi bi-chat-square-quote-fill"></i>
+          </div>
+          <div class="gr-stat-info">
+            <span class="gr-cta-text">Deneyiminizi Paylaşın</span>
+            <a href="https://g.page/r/CYb6f-wmE4T5EBM/review" target="_blank" rel="noopener noreferrer"
+              class="gr-cta-btn">
+              <i class="bi bi-pencil-square"></i> Yorum Yaz
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom Google Reviews Container Card -->
+      <div class="gr-widget-wrapper-card">
+        <div class="gr-card-header-bar">
+          <div class="gr-card-left">
+            <span class="gr-verified-pill">
+              <i class="bi bi-shield-fill-check"></i> Canlı Google İncelemeleri
+            </span>
+          </div>
+          <div class="gr-card-stars">
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <span>Mükemmel Değerlendirme</span>
+          </div>
+        </div>
+
+        <!-- Custom Native Google Reviews Slider -->
+        <div class="gr-reviews-slider-container">
+          <button class="gr-slider-btn gr-slider-prev" id="grPrevBtn" aria-label="Önceki Yorumlar">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          
+          <div class="gr-reviews-track-wrapper">
+            <div class="gr-reviews-track" id="grReviewsTrack">
+              
+              <!-- Review 1 -->
+              <div class="gr-review-card">
+                <div class="gr-rc-top">
+                  <div class="gr-rc-user">
+                    <div class="gr-avatar" style="background: linear-gradient(135deg, #e53935, #c62828);">
+                      B
+                    </div>
+                    <div class="gr-user-details">
+                      <h4 class="gr-user-name">Burcu Oğur</h4>
+                      <span class="gr-review-date"><i class="bi bi-clock"></i> 2 ay önce</span>
+                    </div>
+                  </div>
+                  <div class="gr-google-badge">
+                    <svg class="gr-g-icon" viewBox="0 0 24 24">
+                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="gr-rc-rating">
+                  <div class="gr-stars">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+                  <span class="gr-verified-tag"><i class="bi bi-patch-check-fill"></i> Doğrulanmış</span>
+                </div>
+                <div class="gr-rc-body">
+                  <p class="gr-comment">"İşlerinde gerçekten çok titizler ve disiplinliler her yeri köşe bucak ilaçladılar ve beni bu böcek derdinden kurtardılar gerçekten ellerine emeklerine sağlık rahatlıkla ulaşabilirsiniz çok memnun kaldım :)))"</p>
+                </div>
+              </div>
+
+              <!-- Review 2 -->
+              <div class="gr-review-card">
+                <div class="gr-rc-top">
+                  <div class="gr-rc-user">
+                    <div class="gr-avatar" style="background: linear-gradient(135deg, #8e24aa, #6a1b9a);">
+                      Ö
+                    </div>
+                    <div class="gr-user-details">
+                      <h4 class="gr-user-name">Özgür Mat</h4>
+                      <span class="gr-review-date"><i class="bi bi-clock"></i> 2 ay önce</span>
+                    </div>
+                  </div>
+                  <div class="gr-google-badge">
+                    <svg class="gr-g-icon" viewBox="0 0 24 24">
+                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="gr-rc-rating">
+                  <div class="gr-stars">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+                  <span class="gr-verified-tag"><i class="bi bi-patch-check-fill"></i> Doğrulanmış</span>
+                </div>
+                <div class="gr-rc-body">
+                  <p class="gr-comment">"Merhaba, iletişim kurduktan çok kısa bir süre sonra, profesyonel bir ekip evime geldi. Detaylıca bilgilendirme yapıldı. Güleryüzlü hizmet aldım. Daha ötesi evden beraber çıktık ve beni gideceğim yere kadar araçlarıyla bıraktılar. Kadir bey ve ekibine çok teşekkür ederim"</p>
+                </div>
+              </div>
+
+              <!-- Review 3 -->
+              <div class="gr-review-card">
+                <div class="gr-rc-top">
+                  <div class="gr-rc-user">
+                    <div class="gr-avatar" style="background: linear-gradient(135deg, #1e88e5, #1565c0);">
+                      A
+                    </div>
+                    <div class="gr-user-details">
+                      <h4 class="gr-user-name">Ayşe Alpan</h4>
+                      <span class="gr-review-date"><i class="bi bi-clock"></i> 6 ay önce</span>
+                    </div>
+                  </div>
+                  <div class="gr-google-badge">
+                    <svg class="gr-g-icon" viewBox="0 0 24 24">
+                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="gr-rc-rating">
+                  <div class="gr-stars">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+                  <span class="gr-verified-tag"><i class="bi bi-patch-check-fill"></i> Doğrulanmış</span>
+                </div>
+                <div class="gr-rc-body">
+                  <p class="gr-comment">"Hizmetten son derece memnun kaldım. Ekip son derece profesyonel, dakik ve işini titizlikle yapan bir firma. Tüm süreci detaylı şekilde anlattılar ve uygulama sırasında da oldukça özenli davrandılar. Kullandıkları ürünler kaliteli ve güven vericiydi. Gönül rahatlığıyla tavsiye ederim."</p>
+                </div>
+              </div>
+
+              <!-- Review 4 -->
+              <div class="gr-review-card">
+                <div class="gr-rc-top">
+                  <div class="gr-rc-user">
+                    <div class="gr-avatar" style="background: linear-gradient(135deg, #43a047, #2e7d32);">
+                      H
+                    </div>
+                    <div class="gr-user-details">
+                      <h4 class="gr-user-name">Halil Işık</h4>
+                      <span class="gr-review-date"><i class="bi bi-clock"></i> 6 ay önce</span>
+                    </div>
+                  </div>
+                  <div class="gr-google-badge">
+                    <svg class="gr-g-icon" viewBox="0 0 24 24">
+                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="gr-rc-rating">
+                  <div class="gr-stars">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+                  <span class="gr-verified-tag"><i class="bi bi-patch-check-fill"></i> Doğrulanmış</span>
+                </div>
+                <div class="gr-rc-body">
+                  <p class="gr-comment">"Verilen hizmetten çok memnun kaldık. Evimizde tahta kurusu ve haşere sorunu vardı tek ilaçlamada çözüldü. Kadir beye işini layıkıyla yaptığı için çok teşekkür ederim şiddetle tavsiye ederim ÇÖZÜM İLAÇLAMA."</p>
+                </div>
+              </div>
+
+              <!-- Review 5 -->
+              <div class="gr-review-card">
+                <div class="gr-rc-top">
+                  <div class="gr-rc-user">
+                    <div class="gr-avatar" style="background: linear-gradient(135deg, #00897b, #00695c);">
+                      K
+                    </div>
+                    <div class="gr-user-details">
+                      <h4 class="gr-user-name">Karakaya</h4>
+                      <span class="gr-review-date"><i class="bi bi-clock"></i> 1 ay önce</span>
+                    </div>
+                  </div>
+                  <div class="gr-google-badge">
+                    <svg class="gr-g-icon" viewBox="0 0 24 24">
+                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="gr-rc-rating">
+                  <div class="gr-stars">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+                  <span class="gr-verified-tag"><i class="bi bi-patch-check-fill"></i> Doğrulanmış</span>
+                </div>
+                <div class="gr-rc-body">
+                  <p class="gr-comment">"Çözüm İlaçlama'dan çok memnun kaldık asla inanmıyordum tahta kurusunun biteceğine ama kendilerinden o kadar emin konuştular ki dediklerini de yaptılar gerçekten çok teşekkür ederiz sayenizde kurtulduk."</p>
+                </div>
+              </div>
+
+              <!-- Review 6 -->
+              <div class="gr-review-card">
+                <div class="gr-rc-top">
+                  <div class="gr-rc-user">
+                    <div class="gr-avatar" style="background: linear-gradient(135deg, #fb8c00, #e65100);">
+                      H
+                    </div>
+                    <div class="gr-user-details">
+                      <h4 class="gr-user-name">Hatice İnce</h4>
+                      <span class="gr-review-date"><i class="bi bi-clock"></i> 1 ay önce</span>
+                    </div>
+                  </div>
+                  <div class="gr-google-badge">
+                    <svg class="gr-g-icon" viewBox="0 0 24 24">
+                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="gr-rc-rating">
+                  <div class="gr-stars">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+                  <span class="gr-verified-tag"><i class="bi bi-patch-check-fill"></i> Doğrulanmış</span>
+                </div>
+                <div class="gr-rc-body">
+                  <p class="gr-comment">"İşlerini en mükemmel şekilde yaptılar. Çok memnun kaldık. Evimizde 1 tane böcek bile kalmadı. Tereddüt etmeden arayın."</p>
+                </div>
+              </div>
+
+              <!-- Review 7 -->
+              <div class="gr-review-card">
+                <div class="gr-rc-top">
+                  <div class="gr-rc-user">
+                    <div class="gr-avatar" style="background: linear-gradient(135deg, #3949ab, #283593);">
+                      A
+                    </div>
+                    <div class="gr-user-details">
+                      <h4 class="gr-user-name">Alperen Günnar</h4>
+                      <span class="gr-review-date"><i class="bi bi-clock"></i> 8 ay önce</span>
+                    </div>
+                  </div>
+                  <div class="gr-google-badge">
+                    <svg class="gr-g-icon" viewBox="0 0 24 24">
+                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="gr-rc-rating">
+                  <div class="gr-stars">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+                  <span class="gr-verified-tag"><i class="bi bi-patch-check-fill"></i> Doğrulanmış</span>
+                </div>
+                <div class="gr-rc-body">
+                  <p class="gr-comment">"Ev ilaçlama hizmetinden son derece memnun kaldım. Randevu saatine tam zamanında geldiler, işlemi detaylıca anlattılar ve çok titiz çalıştılar. Kullanılan ilaçlar kokusuz ve güven vericiydi. Kesinlikle tavsiye ederim."</p>
+                </div>
+              </div>
+
+              <!-- Review 8 -->
+              <div class="gr-review-card">
+                <div class="gr-rc-top">
+                  <div class="gr-rc-user">
+                    <div class="gr-avatar" style="background: linear-gradient(135deg, #00acc1, #00838f);">
+                      Ş
+                    </div>
+                    <div class="gr-user-details">
+                      <h4 class="gr-user-name">Şeref Kaymak</h4>
+                      <span class="gr-review-date"><i class="bi bi-clock"></i> 1 yıl önce</span>
+                    </div>
+                  </div>
+                  <div class="gr-google-badge">
+                    <svg class="gr-g-icon" viewBox="0 0 24 24">
+                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="gr-rc-rating">
+                  <div class="gr-stars">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+                  <span class="gr-verified-tag"><i class="bi bi-patch-check-fill"></i> Doğrulanmış</span>
+                </div>
+                <div class="gr-rc-body">
+                  <p class="gr-comment">"Uşağın en iyi ilaçlama yeri işlerinde çok iyiler bütün tahtakuruları temizlendi, güleryüzlü sempatik çalışanlarıyla gerekli işlemleri yerine getirdikleri için çok teşekkürler."</p>
+                </div>
+              </div>
+
+              <!-- Review 9 -->
+              <div class="gr-review-card">
+                <div class="gr-rc-top">
+                  <div class="gr-rc-user">
+                    <div class="gr-avatar" style="background: linear-gradient(135deg, #5e35b1, #4527a0);">
+                      M
+                    </div>
+                    <div class="gr-user-details">
+                      <h4 class="gr-user-name">Musa Paksoy</h4>
+                      <span class="gr-review-date"><i class="bi bi-clock"></i> 5 ay önce</span>
+                    </div>
+                  </div>
+                  <div class="gr-google-badge">
+                    <svg class="gr-g-icon" viewBox="0 0 24 24">
+                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="gr-rc-rating">
+                  <div class="gr-stars">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+                  <span class="gr-verified-tag"><i class="bi bi-patch-check-fill"></i> Doğrulanmış</span>
+                </div>
+                <div class="gr-rc-body">
+                  <p class="gr-comment">"İşini hakkıyla yapan nadir firmalardan. Zamanında geldiler, detaylıca ilaçlama yapıp bilgilendirdiler. Teşekkürler Çözüm İlaçlama."</p>
+                </div>
+              </div>
+
+              <!-- Review 10 -->
+              <div class="gr-review-card">
+                <div class="gr-rc-top">
+                  <div class="gr-rc-user">
+                    <div class="gr-avatar" style="background: linear-gradient(135deg, #d81b60, #ad1457);">
+                      Y
+                    </div>
+                    <div class="gr-user-details">
+                      <h4 class="gr-user-name">Yücel Erkal</h4>
+                      <span class="gr-review-date"><i class="bi bi-clock"></i> 1 yıl önce</span>
+                    </div>
+                  </div>
+                  <div class="gr-google-badge">
+                    <svg class="gr-g-icon" viewBox="0 0 24 24">
+                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="gr-rc-rating">
+                  <div class="gr-stars">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+                  <span class="gr-verified-tag"><i class="bi bi-patch-check-fill"></i> Doğrulanmış</span>
+                </div>
+                <div class="gr-rc-body">
+                  <p class="gr-comment">"Garantili ve güvenilir hizmet. İlaçlama sonrası hiçbir problem yaşamadık. Kadir Bey ve ekibine ilgilerinden dolayı teşekkür ederim."</p>
+                </div>
+              </div>
+
+              <!-- Review 11 -->
+              <div class="gr-review-card">
+                <div class="gr-rc-top">
+                  <div class="gr-rc-user">
+                    <div class="gr-avatar" style="background: linear-gradient(135deg, #00897b, #004d40);">
+                      Ç
+                    </div>
+                    <div class="gr-user-details">
+                      <h4 class="gr-user-name">Çağlar Genç</h4>
+                      <span class="gr-review-date"><i class="bi bi-clock"></i> 2 yıl önce</span>
+                    </div>
+                  </div>
+                  <div class="gr-google-badge">
+                    <svg class="gr-g-icon" viewBox="0 0 24 24">
+                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="gr-rc-rating">
+                  <div class="gr-stars">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+                  <span class="gr-verified-tag"><i class="bi bi-patch-check-fill"></i> Doğrulanmış</span>
+                </div>
+                <div class="gr-rc-body">
+                  <p class="gr-comment">"Uşak'ta güvenebileceğiniz tek adres. Tahta kurusu ve böcek sorunumuzu kökten çözdüler. Elinize emeğinize sağlık."</p>
+                </div>
+              </div>
+
+              <!-- Review 12 -->
+              <div class="gr-review-card">
+                <div class="gr-rc-top">
+                  <div class="gr-rc-user">
+                    <div class="gr-avatar" style="background: linear-gradient(135deg, #f57c00, #e65100);">
+                      A
+                    </div>
+                    <div class="gr-user-details">
+                      <h4 class="gr-user-name">Azmi Aktay</h4>
+                      <span class="gr-review-date"><i class="bi bi-clock"></i> 2 yıl önce</span>
+                    </div>
+                  </div>
+                  <div class="gr-google-badge">
+                    <svg class="gr-g-icon" viewBox="0 0 24 24">
+                      <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                      <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                      <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="gr-rc-rating">
+                  <div class="gr-stars">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+                  <span class="gr-verified-tag"><i class="bi bi-patch-check-fill"></i> Doğrulanmış</span>
+                </div>
+                <div class="gr-rc-body">
+                  <p class="gr-comment">"Hızlı, temiz ve etkili ilaçlama. Fiyat performansı ve güler yüzlü hizmeti için Kadir Bey'e ve ekibine teşekkürler."</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <button class="gr-slider-btn gr-slider-next" id="grNextBtn" aria-label="Sonraki Yorumlar">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </div>
+
+        <!-- Carousel Pagination Dots & Google Link Bar -->
+        <div class="gr-slider-footer">
+          <div class="gr-slider-dots" id="grSliderDots"></div>
+          <div class="gr-footer-google-meta">
+            <div class="gr-g-meta-left">
+              <svg viewBox="0 0 24 24" width="16" height="16">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+              </svg>
+              <span>Google Haritalar doğrulanmış gerçek müşteri değerlendirmeleri</span>
+            </div>
+            <a href="https://www.google.com/maps/place/U%C5%9Fak+%C3%87%C3%B6z%C3%BCm+%C4%B0la%C3%A7lama+ve+dezenfeksiyon/@38.6768362,29.3843126,17z/data=!4m8!3m7!1s0x14c87f814f3660e5:0xf9841326ec7ffa86!8m2!3d38.6768362!4d29.3843126!9m1!1b1!16s%2Fg%2F11vwk0sr1s" target="_blank" rel="noopener noreferrer" class="gr-maps-link">
+              Tüm Yorumları Google'da Gör <i class="bi bi-box-arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guarantees Trust Features Bar -->
+      <div class="gr-trust-features">
+        <div class="gr-trust-item">
+          <div class="gr-trust-icon"><i class="bi bi-award-fill"></i></div>
+          <div class="gr-trust-text">
+            <strong>Sağlık Bakanlığı Onaylı</strong>
+            <span>Ruhsatlı ve kokusuz/güvenilir ilaçlar</span>
+          </div>
+        </div>
+        <div class="gr-trust-item">
+          <div class="gr-trust-icon"><i class="bi bi-clock-history"></i></div>
+          <div class="gr-trust-text">
+            <strong>7/24 Hızlı Hizmet</strong>
+            <span>Acil durumlarda profesyonel anında müdahale</span>
+          </div>
+        </div>
+        <div class="gr-trust-item">
+          <div class="gr-trust-icon"><i class="bi bi-check-circle-fill"></i></div>
+          <div class="gr-trust-text">
+            <strong>Kesin Sonuç Garantisi</strong>
+            <span>Tek uygulamada kalıcı ve garantili çözüm</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <section class="faq sx" id="faq">
+    <div class="wrap">
+      <div class="sec-head" data-aos="fade-up">
+        <h2>Sıkça Sorulan Sorular</h2>
+        <p>Aklınıza takılan bir şey varsa bize yazmaktan çekinmeyin.</p>
+      </div>
+      <div class="faq-list" data-aos="fade-up">
+        <details open><summary>İlaçlama evcil hayvanlarıma ve çocuklarıma zarar verir mi?</summary><p>Hayır. Sağlık Bakanlığı ve Dünya Sağlık Örgütü onaylı, hedef dışı canlılara zarar vermeyen ürünler kullanıyoruz. Uygulama öncesinde ve sonrasında ekibimiz size gerekli bilgilendirmeyi yapar.</p></details>
+        <details><summary>Tek uygulama yeterli oluyor mu?</summary><p>Yeni nesil formülasyonlarımızla istilaları kaynağında bitirerek tek uygulamada kesin sonuç hedefliyoruz. Garantili hizmetimiz kapsamında takip desteği de sunuyoruz.</p></details>
+        <details><summary>Kullandığınız ilaçlar kokulu mu?</summary><p>Ürünlerimiz kokusuz ve güven vericidir. Günlük yaşamınız ya da işletmenizin faaliyeti aksamaz.</p></details>
+        <details><summary>Hangi haşerelere karşı hizmet veriyorsunuz?</summary><p>Kene, hamam böceği, kara sinek, pire, tahtakurusu, fare ve sıçan başta olmak üzere her türlü böcek ve kemirgen için çözüm sunuyoruz.</p></details>
+        <details><summary>Hangi mekânlara hizmet veriyorsunuz?</summary><p>Ev, iş yeri, okul ve eğitim kurumu, site ve apartman, market, otel, AVM, fırın ve cafe gibi tüm yaşam ve çalışma alanlarına hizmet veriyoruz.</p></details>
+        <details><summary>Acil durumda size nasıl ulaşabilirim?</summary><p>7/24 telefon ve WhatsApp üzerinden bize ulaşabilirsiniz. Acil durumlarda profesyonel ekibimiz hızlıca müdahale eder.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band sx">
+    <div class="wrap">
+      <div class="cta-box" data-aos="fade-up">
+        <div class="cta-glow-orb cta-glow-1" aria-hidden="true"></div>
+        <div class="cta-glow-orb cta-glow-2" aria-hidden="true"></div>
+        <div class="cta-shield-bg" aria-hidden="true"><i class="bi bi-shield-check"></i></div>
+
+        <div class="cta-pill">
+          <span class="cta-live-dot"></span>
+          <span>7/24 Acil Müdahale &amp; Ücretsiz Ön Bilgi</span>
+        </div>
+
+        <h2>Haşere sorununuzu bugün çözelim.</h2>
+        <p>Bir telefon ya da mesaj yeterli. Uşak ve çevresindeki uzman ekibimiz en kısa sürede adresinize ulaşarak garantili ve kokusuz çözüm sunar.</p>
+
+        <div class="cta-perks">
+          <div class="cta-perk">
+            <i class="bi bi-lightning-charge-fill"></i>
+            <span>Aynı Gün Servis</span>
+          </div>
+          <div class="cta-perk">
+            <i class="bi bi-patch-check-fill"></i>
+            <span>Bakanlık Onaylı &amp; Kokusuz</span>
+          </div>
+          <div class="cta-perk">
+            <i class="bi bi-shield-fill-check"></i>
+            <span>%100 Memnuniyet Garantisi</span>
+          </div>
+        </div>
+
+        <div class="cta-btns">
+          <a class="hx-btn cta-w" href="tel:05337356443">
+            <i class="bi bi-telephone-fill"></i>
+            <span>Hemen Ara: 0533 735 64 43</span>
+          </a>
+          <a class="hx-btn cta-o" href="https://wa.me/905337356443" target="_blank" rel="noopener">
+            <i class="bi bi-whatsapp"></i>
+            <span>WhatsApp'tan Yaz</span>
+          </a>
+        </div>
+
+        <div class="cta-foot-note">
+          <i class="bi bi-clock-history"></i>
+          <span>Ortalama geri dönüş süresi: <strong>15 dakika içinde</strong></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-container">
+      <!-- Brand / About Column -->
+      <div class="footer-col brand-col">
+        <h3 class="footer-brand">ÇÖZÜM İLAÇLAMA</h3>
+        <p class="footer-slogan">
+          Uşak ve çevresinde profesyonel, güvenilir ve garantili ilaçlama hizmetleri sunuyoruz. Sağlığınız ve huzurunuz
+          bizim önceliğimizdir.
+        </p>
+        <div class="footer-socials">
+          <a href="https://wa.me/905337356443" target="_blank" title="WhatsApp">
+            <i class="bi bi-whatsapp"></i>
+          </a>
+          <a href="mailto:usakcozumilaclama@yandex.com" title="E-posta">
+            <i class="bi bi-envelope"></i>
+          </a>
+          <a href="tel:05337356443" title="Telefon">
+            <i class="bi bi-telephone"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links Column -->
+      <div class="footer-col links-col">
+        <h4>Hızlı Bağlantılar</h4>
+        <ul>
+          <li>
+            <a href="#aboutus"><i class="bi bi-chevron-right"></i> Hakkımızda</a>
+          </li>
+          <li>
+            <a href="#services"><i class="bi bi-chevron-right"></i> Hizmetlerimiz</a>
+          </li>
+          <li>
+            <a href="#bugses"><i class="bi bi-chevron-right"></i> Haşereler ve Böcekler</a>
+          </li>
+          <li>
+            <a href="#references"><i class="bi bi-chevron-right"></i> Referanslar</a>
+          </li>
+          <li>
+            <a href="#google-reviews"><i class="bi bi-chevron-right"></i> Google Yorumları</a>
+          </li>
+          <li>
+            <a href="javascript:void(0);" onclick="openContactModal()"><i class="bi bi-chevron-right"></i> Bize
+              Ulaşın</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Contact Info Column -->
+      <div class="footer-col contact-col">
+        <h4>İletişim Bilgileri</h4>
+        <div class="contact-items">
+          <div class="contact-item">
+            <i class="bi bi-geo-alt-fill"></i>
+            <a href="https://www.google.com/maps/search/Cumhuriyet+Mh,+Atatürk+Blv.+Yanyolu+No:41,+64200+Uşak+Merkez/Uşak"
+              target="_blank">Cumhuriyet Mh, Atatürk Blv. Yanyolu No:41, 64200 Uşak Merkez/Uşak</a>
+          </div>
+          <div class="contact-item">
+            <i class="bi bi-envelope-fill"></i>
+            <a href="mailto:usakcozumilaclama@yandex.com">usakcozumilaclama@yandex.com</a>
+          </div>
+          <div class="contact-item">
+            <i class="bi bi-telephone-fill"></i>
+            <a href="tel:05337356443">Tel : 05337356443</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div class="contact-modal" id="contactModal">
+      <div class="modal-content">
+        <button class="close-btn" type="button" aria-label="Kapat" onclick="closeContactModal()">
+          <i class="bi bi-x"></i>
+        </button>
+        <h2>Bize Ulaşın</h2>
+        <p>Lütfen iletişim yönteminizi seçin:</p>
+
+        <div class="contact-options">
+          <a href="tel:05337356443" class="contact-option phone-option">
+            <i class="bi bi-telephone-fill"></i>
+            <span>Telefonla Ara</span>
+            <p>05337356443</p>
+          </a>
+
+          <a href="https://wa.me/905337356443" target="_blank" class="contact-option whatsapp-option">
+            <i class="bi bi-whatsapp"></i>
+            <span>WhatsApp</span>
+            <p>Hemen mesaj gönder</p>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Çözüm İlaçlama. Tüm Hakları Saklıdır.</p>
+    </div>
+  </footer>
+
+  <a class="whatsappIconLink" href="https://wa.me/905337356443" target="_blank">
+    <i class="bi bi-whatsapp"></i>
+    <span>Canlı Destek</span>
+  </a>
+
+  <button id="scrollButton">
+    <i class="bi bi-chevron-double-up"></i>
+  </button>
+
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
+    crossorigin="anonymous"></script>
+
+  <script src="js/redesign.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
