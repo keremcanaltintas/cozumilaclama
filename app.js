@@ -90,6 +90,9 @@ function updateCarouselImage() {
   carouselImage.style.opacity = 0;
   setTimeout(() => {
     carouselImage.src = carouselImages[carouselIndex];
+    if (galMain) {
+      galMain.classList.toggle('gal-fit', carouselIndex === 2 || carouselIndex === 6);
+    }
     carouselImage.style.opacity = 1;
   }, 150);
   imageCounter.textContent = `${carouselIndex + 1} / ${carouselImages.length}`;

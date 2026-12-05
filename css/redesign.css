@@ -916,6 +916,14 @@ section.services .services-places {
   transition: opacity .3s
 }
 
+.gal-main.gal-fit {
+  aspect-ratio: 16/9
+}
+
+.gal-main.gal-fit img {
+  object-fit: contain
+}
+
 .gal-badge {
   position: absolute;
   left: 1rem;
@@ -1002,6 +1010,10 @@ section.services .services-places {
   .gal-main {
     aspect-ratio: 4/3;
     border-radius: 16px
+  }
+
+  .gal-main.gal-fit {
+    aspect-ratio: 16/9
   }
 
   .gal-btn {
