@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uşak Çözüm İlaçlama | Profesyonel Haşere & Kemirgen Kontrolü</title>
+  <meta name="description"
+    content="Uşak Çözüm İlaçlama - Uşak merkez ve tüm ilçelerinde ev, iş yeri, fabrika ve depolar için Sağlık Bakanlığı onaylı, kokusuz ve garantili ilaçlama hizmeti." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #f5ebd1;
+      --bg-cream-soft: #fff9e6;
+      --border-dark: #3c2f23;
+      --text-dark: #2c241b;
+      --text-muted: #5a4c3e;
+      --green: #2e6b3e;
+      --green-dark: #22502e;
+      --brown: #a16f3b;
+      --sky-top: #6cb6ef;
+      --sky-mid: #9fd3f7;
+      --sky-bot: #d6eeff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-dark);
+      background: #faf5e8;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Pixel Yardımcı Sınıflar */
+    .pixel-font {
+      font-family: 'Silkscreen', monospace;
+    }
+
+    .pixel-box {
+      background: var(--bg-cream);
+      border: 4px solid var(--border-dark);
+      box-shadow: 6px 6px 0px var(--border-dark);
+    }
+
+    .pixel-btn {
+      font-family: 'Silkscreen', monospace;
+      font-size: 13px;
+      padding: 12px 18px;
+      text-decoration: none;
+      color: #fff;
+      border: 3px solid var(--border-dark);
+      box-shadow: 3px 3px 0px var(--border-dark);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .pixel-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--border-dark);
+    }
+
+    .pixel-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--border-dark);
+    }
+
+    .btn-green {
+      background: var(--green);
+    }
+
+    .btn-green:hover {
+      background: var(--green-dark);
+    }
+
+    .btn-brown {
+      background: var(--brown);
+    }
+
+    /* Üst Menü */
+    .navbar {
+      background: var(--bg-cream);
+      border-bottom: 4px solid var(--border-dark);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      background: var(--green);
+      border: 3px solid var(--border-dark);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-family: 'Silkscreen', monospace;
+      font-size: 16px;
+      box-shadow: 2px 2px 0 var(--border-dark);
+    }
+
+    .brand-logo {
+      height: 52px;
+      height: 60px;
+      width: auto;
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .nav-links a.pixel-btn,
+    .nav-links a.pixel-btn:hover {
+      color: #fff;
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+    }
+
+    /* Pixel Hero Bölümü */
+    .pixel-hero {
+      position: relative;
+      width: 100%;
+      min-height: 510px;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 54%, var(--sky-bot) 54%, var(--sky-bot) 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      padding: 36px 24px 230px;
+      border-bottom: 4px solid var(--border-dark);
+    }
+
+    .hero-container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    .hero-card {
+      max-width: 590px;
+      padding: 24px 28px;
+      position: relative;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Silkscreen', monospace;
+      font-size: 11px;
+      color: var(--green-dark);
+      background: #e2f2e5;
+      border: 2px solid var(--border-dark);
+      padding: 3px 9px;
+      margin-bottom: 12px;
+    }
+
+    .hero-card h1 {
+      font-size: 24px;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+    }
+
+    .hero-card p {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn-call {
+      background: #c84b31;
+    }
+
+    .btn-call:hover {
+      background: #a83922;
+    }
+
+    .status-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      border: 2px solid var(--border-dark);
+      padding: 3px 8px;
+      background: var(--bg-cream-soft);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-dark);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--green);
+      display: inline-block;
+      animation: pulseDot 1.6s steps(2, end) infinite;
+    }
+
+    @keyframes pulseDot {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.35;
+      }
+    }
+
+    .hero-links-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .hero-link {
+      display: inline-block;
+      font-size: 13px;
+      color: #1c6b8c;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    /* Hareket Eden Dokulu Pixel Bulutlar */
+    .cloud {
+      position: absolute;
+      top: 58px;
+      left: -160px;
+      width: 92px;
+      height: 30px;
+      background: #ffffff;
+      background-image:
+        repeating-linear-gradient(90deg,
+          rgba(217, 232, 245, 0.45) 0 4px,
+          transparent 4px 12px),
+        linear-gradient(180deg, #ffffff 0 58%, #e4f0fa 58% 82%, #c9dff2 82% 100%);
+      border: 3px solid var(--border-dark);
+      box-shadow:
+        inset 4px 4px 0 #ffffff,
+        inset -4px -4px 0 #cde1f4,
+        4px 4px 0 rgba(60, 47, 35, 0.16);
+      animation: drift 34s linear infinite;
+      z-index: 2;
+      image-rendering: pixelated;
+    }
+
+    .cloud::before {
+      content: '';
+      position: absolute;
+      top: -15px;
+      left: 14px;
+      width: 38px;
+      height: 15px;
+      background: #ffffff;
+      background-image: linear-gradient(180deg, #ffffff 0 70%, #eef6fd 70% 100%);
+      border-top: 3px solid var(--border-dark);
+      border-left: 3px solid var(--border-dark);
+      border-right: 3px solid var(--border-dark);
+      box-shadow: inset 3px 3px 0 #ffffff;
+    }
+
+    .cloud::after {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: 48px;
+      width: 24px;
+      height: 10px;
+      background: #f5faff;
+      border-top: 3px solid var(--border-dark);
+      border-right: 3px solid var(--border-dark);
+      box-shadow: inset -3px 0 0 #d9e8f5;
+    }
+
+    .cloud.c2 {
+      top: 138px;
+      width: 72px;
+      height: 24px;
+      animation-duration: 46s;
+      animation-delay: -18s;
+    }
+
+    .cloud.c2::before {
+      top: -12px;
+      left: 10px;
+      width: 30px;
+      height: 12px;
+    }
+
+    .cloud.c2::after {
+      top: -8px;
+      left: 36px;
+      width: 18px;
+      height: 8px;
+    }
+
+    .cloud.c3 {
+      top: 86px;
+      width: 60px;
+      height: 20px;
+      opacity: 0.9;
+      animation-duration: 54s;
+      animation-delay: -34s;
+    }
+
+    .cloud.c3::before {
+      top: -10px;
+      left: 12px;
+      width: 26px;
+      height: 10px;
+    }
+
+    .cloud.c3::after {
+      display: none;
+    }
+
+    @keyframes drift {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(calc(100vw + 260px));
+      }
+    }
+
+    #pixelCanvas {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 210px;
+      image-rendering: pixelated;
+      z-index: 5;
+      display: block;
+    }
+
+    /* Genel Bölümler */
+    section.content-section {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-head h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-cream-soft);
+      border: 3px solid var(--border-dark);
+      box-shadow: 5px 5px 0 var(--border-dark);
+      padding: 24px;
+    }
+
+    .card .tag {
+      display: inline-block;
+      font-family: 'Silkscreen', monospace;
+      font-size: 11px;
+      background: var(--green);
+      color: #fff;
+      padding: 4px 8px;
+      border: 2px solid var(--border-dark);
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* İletişim Kutusu */
+    .contact-box {
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+      font-size: 15px;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 3px solid var(--border-dark);
+      background: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+    }
+
+    footer {
+      background: #2c241b;
+      color: #e6dcc6;
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 13.5px;
+      border-top: 4px solid #1b150f;
+    }
+
+    @media (max-width: 768px) {
+      .pixel-hero {
+        padding: 24px 16px 230px;
+      }
+
+      .hero-card {
+        padding: 20px;
+      }
+
+      .hero-card h1 {
+        font-size: 20px;
+      }
+
+      .pixel-btn {
+        font-size: 11px;
+        padding: 10px 14px;
+      }
+
+      .contact-box {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+    }
+  </style>
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+
+<body>
+
+  <!-- Üst Menü -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand" aria-label="Uşak Çözüm İlaçlama">
+        <img class="brand-logo" src="data:image/png;base64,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" alt="Uşak Çözüm İlaçlama" />
+        <img class="brand-logo" src="images/ilaclamaResimler/logo-pixel.png" alt="Uşak Çözüm İlaçlama" />
+      </a>
+      <nav class="nav-links">
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#neden-biz">Neden Biz?</a>
+        <a href="#iletisim">İletişim</a>
+        <a href="#iletisim" class="pixel-btn btn-green" style="padding: 8px 14px; font-size: 11px;">Ücretsiz Keşif</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Animasyonlu Pixel-Art Hero -->
+  <section class="pixel-hero">
+    <div class="cloud"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+
+    <div class="hero-container">
+      <div class="hero-card pixel-box">
+        <span class="hero-kicker">SAĞLIK BAKANLIĞI ONAYLI • KOKUSUZ</span>
+        <h1>Uşak'ta Garantili Haşere ve Kemirgen Kontrolü</h1>
+        <p>
+          <strong>Uşak Çözüm İlaçlama</strong>, evinizde, iş yerinizde, deponuzda ve fabrikanızda haşere sorunlarının
+          kaynağını tespit eder; kokusuz ve garantili yöntemlerle kalıcı çözüm sunar.
+        </p>
+        <div class="btn-row">
+          <a href="tel:05337356443" class="pixel-btn btn-call">&#9742; Hemen Ara</a>
+          <a href="#iletisim" class="pixel-btn btn-green">Hemen Teklif Al</a>
+          <a href="#hizmetler" class="pixel-btn btn-brown">Hizmetlerimiz</a>
+        </div>
+        <div class="status-line">
+          <span class="badge"><span class="dot"></span> 7/24 Aktif</span>
+          <span>Uşak merkez ve tüm ilçelere aynı gün servis.</span>
+        </div>
+        <div class="hero-links-row">
+          <a href="#neden-biz" class="hero-link">Çalışma sürecimizi incele</a>
+        </div>
+      </div>
+    </div>
+
+    <canvas id="pixelCanvas"></canvas>
+  </section>
+
+  <!-- Hizmetler -->
+  <section id="hizmetler" class="content-section">
+    <div class="section-head">
+      <h2>Hizmetlerimiz</h2>
+      <p>Hem bireysel yaşam alanları hem de kurumsal tesisler için yönetmeliklere uygun ilaçlama ve dezenfeksiyon
+        çözümleri.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <span class="tag">EV & KONUT</span>
+        <h3>Ev ve Apartman İlaçlama</h3>
+        <p>Hamam böceği, karınca, pire, tahtakurusu ve akrep gibi haşerelere karşı evcil hayvan ve çocuk dostu kokusuz
+          uygulama.</p>
+      </div>
+      <div class="card">
+        <span class="tag">KURUMSAL</span>
+        <h3>Fabrika, Depo ve İş Yeri</h3>
+        <p>Uşak Organize Sanayi Bölgesi ve şehir içi işletmeler için periyodik haşere & kemirgen takip istasyonları ve
+          raporlama.</p>
+      </div>
+      <div class="card">
+        <span class="tag">DEZENFEKSİYON</span>
+        <h3>Dezenfeksiyon & ULV</h3>
+        <p>Ofis, okul, araç ve ortak kullanım alanları için soğuk sisleme (ULV) yöntemiyle geniş alan dezenfeksiyon
+          hizmeti.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Neden Biz -->
+  <section id="neden-biz" class="content-section" style="padding-top: 0;">
+    <div class="section-head">
+      <h2>Neden Uşak Çözüm İlaçlama?</h2>
+      <p>Şeffaf süreç, onaylı ürünler ve hızlı müdahale ile haşere sorununu tek seferde kontrol altına alıyoruz.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Onaylı ve Kokusuz Ürünler</h3>
+        <p>Kullanılan tüm biyosidal ürünler Sağlık Bakanlığı onaylıdır; eşyalarınızda leke veya ağır koku bırakmaz.</p>
+      </div>
+      <div class="card">
+        <h3>Aynı Gün Hızlı Servis</h3>
+        <p>Uşak merkez, Banaz, Eşme, Sivaslı, Ulubey ve Karahallı bölgelerine planlı ve acil müdahale.</p>
+      </div>
+      <div class="card">
+        <h3>Kaynak Odaklı Çözüm</h3>
+        <p>Sadece görünen haşereyi değil, üreme ve giriş noktalarını tespit edip uzun süreli koruma sağlıyoruz.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- İletişim -->
+  <section id="iletisim" class="content-section" style="padding-top: 0;">
+    <div class="pixel-box contact-box">
+      <div>
+        <h2 style="margin-bottom: 10px;">Ücretsiz Keşif & Fiyat Teklifi</h2>
+        <p style="color: var(--text-muted); font-size: 15px;">
+          Formu doldurun veya doğrudan ulaşın; alanınızın büyüklüğüne ve haşere türüne göre en uygun çözümü hemen
+          planlayalım.
+        </p>
+        <ul class="contact-list">
+          <li><strong>Bölge:</strong> Uşak Merkez & Tüm İlçeler</li>
+          <li><strong>Web:</strong> usakcozumilaclama.com</li>
+          <li><strong>Çalışma Saatleri:</strong> Haftanın 7 günü (Acil servis dahil)</li>
+        </ul>
+      </div>
+      <form class="contact-form"
+        onsubmit="event.preventDefault(); alert('Talebiniz alındı! En kısa sürede sizinle iletişime geçeceğiz.'); this.reset();">
+        <input type="text" placeholder="Adınız Soyadınız" required />
+        <input type="tel" placeholder="Telefon Numaranız" required />
+        <select required>
+          <option value="">Hizmet Türü Seçin</option>
+          <option value="ev">Ev / Apartman İlaçlama</option>
+          <option value="isyeri">İş Yeri / Depo / Fabrika</option>
+          <option value="fare">Kemirgen (Fare) Kontrolü</option>
+          <option value="dezenfeksiyon">Dezenfeksiyon / ULV</option>
+        </select>
+        <textarea rows="3" placeholder="Kısaca sorununuzu veya adresinizi yazabilirsiniz..."></textarea>
+        <button type="submit" class="pixel-btn btn-green" style="justify-content: center;">Talep Gönder</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Uşak Çözüm İlaçlama ve Dezenfeksiyon. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <!-- Hareket Eden İlaçlama Robotu / Teknisyeni & Böcek Canvas Scripti -->
+  <script>
+    const canvas = document.getElementById('pixelCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let w, h;
+    let tick = 0;
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = 210;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const bot = {
+      x: 100,
+      dir: 1,
+      speed: 1.85,
+      step: 0,
+      sprayTimer: 0
+    };
+
+    const bugs = [];
+    const particles = [];
+    const smokePuffs = [];
+
+    function getVillaX() {
+      return Math.max(w - 235, 300);
+    }
+
+    // Sokaktaki evlerin konumları ve kapı açılma durumları
+    const houseDoors = [
+      { open: false, timer: 0, spawned: false }, // sol ev
+      { open: false, timer: 0, spawned: false }, // orta ev
+      { open: false, timer: 0, spawned: false }  // sağ villa
+    ];
+
+    function getHouses() {
+      const list = [];
+      const vx = getVillaX();
+      if (w >= 480) {
+        list.push({ id: 0, x: Math.max(20, Math.min(Math.round(w * 0.08), vx - 300)), doorX: 0, kind: 'small1' });
+      }
+      if (w >= 780) {
+        list.push({ id: 1, x: Math.round(vx * 0.5) - 56, doorX: 0, kind: 'small2' });
+      }
+      list.push({ id: 2, x: vx, doorX: vx + 41, kind: 'villa' });
+      list.forEach((hs) => {
+        if (hs.kind !== 'villa') hs.doorX = hs.x + 41;
+      });
+      return list;
+    }
+
+    // Pencerelerden arada el sallayan böcek (tüm evler için ortak)
+    function drawWindowBug(wx, wy, ww, wh, progress) {
+      if (progress <= 0) return;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(wx, wy, ww, wh);
+      ctx.clip();
+
+      const cx = Math.round(wx + ww / 2);
+      const peekY = Math.round(wy + wh - progress * 12);
+      const wave = Math.sin(tick * 0.24) > 0 ? -3 : 0;
+
+      // Uzun kıvrık böcek antenleri
+      ctx.fillStyle = '#24120b';
+      ctx.fillRect(cx - 5, peekY - 3, 2, 3);
+      ctx.fillRect(cx - 7, peekY - 5, 2, 2);
+      ctx.fillRect(cx + 3, peekY - 3, 2, 3);
+      ctx.fillRect(cx + 5, peekY - 5, 2, 2);
+
+      // Böcek kabuğu (geniş oval segmentli gövde)
+      ctx.fillStyle = '#2b160e';
+      ctx.fillRect(cx - 6, peekY + 1, 12, 10);
+      ctx.fillRect(cx - 4, peekY - 1, 8, 12);
+      ctx.fillStyle = '#6e3823';
+      ctx.fillRect(cx - 4, peekY + 1, 8, 8);
+      // Kanat ayrım çizgisi & kabuk parıltısı
+      ctx.fillStyle = '#3b2016';
+      ctx.fillRect(cx, peekY + 2, 1, 7);
+      ctx.fillStyle = '#9c593b';
+      ctx.fillRect(cx - 3, peekY + 2, 2, 4);
+
+      // Böcek gözleri
+      ctx.fillStyle = '#ffe066';
+      ctx.fillRect(cx - 3, peekY, 2, 2);
+      ctx.fillRect(cx + 1, peekY, 2, 2);
+
+      // Pencere pervazına tutunan sol bacaklar
+      ctx.fillStyle = '#1f0f09';
+      ctx.fillRect(cx - 8, peekY + 3, 2, 2);
+      ctx.fillRect(cx - 9, peekY + 5, 2, 3);
+      ctx.fillRect(cx - 8, peekY + 8, 2, 2);
+
+      // Sağda el sallayan böcek bacağı
+      ctx.fillRect(cx + 6, peekY + 3, 3, 2);
+      ctx.fillRect(cx + 8, peekY + wave, 2, 4);
+      ctx.fillRect(cx + 6, peekY + 7, 3, 2);
+      ctx.restore();
+    }
+
+    function triggerHouseBug() {
+      if (bugs.length >= 6) return;
+      const houses = getHouses();
+      const chosen = houses[Math.floor(Math.random() * houses.length)];
+      const st = houseDoors[chosen.id];
+      if (!st || st.timer > 0) return;
+      st.open = true;
+      st.timer = 95;
+      st.spawned = false;
+    }
+
+    function spawnBugAt(sx) {
+      if (bugs.length >= 6) return;
+      const types = ['roach', 'beetle', 'ant'];
+      const dir = sx > getVillaX() - 40 ? -1 : (sx < 80 ? 1 : (Math.random() < 0.5 ? -1 : 1));
+      bugs.push({
+        x: sx,
+        y: 136 + Math.random() * 14,
+        vx: dir * (0.35 + Math.random() * 0.35),
+        type: types[Math.floor(Math.random() * types.length)],
+        alive: true,
+        fade: 1,
+        wiggle: Math.random() * 10
+      });
+    }
+
+    setTimeout(triggerHouseBug, 600);
+    setInterval(triggerHouseBug, 2800);
+
+    function drawPixelTree(tx, ty, scale) {
+      const s = scale || 1;
+      // Gövde
+      ctx.fillStyle = '#4f3522';
+      ctx.fillRect(tx + 6 * s, ty + 18 * s, 4 * s, 10 * s);
+      // Yaprak katmanları (pixel çam)
+      ctx.fillStyle = '#1f4d2c';
+      ctx.fillRect(tx + 2 * s, ty + 12 * s, 12 * s, 8 * s);
+      ctx.fillRect(tx + 4 * s, ty + 5 * s, 8 * s, 8 * s);
+      ctx.fillRect(tx + 6 * s, ty, 4 * s, 6 * s);
+      // Işık vurgusu
+      ctx.fillStyle = '#2e6f3f';
+      ctx.fillRect(tx + 4 * s, ty + 13 * s, 4 * s, 5 * s);
+      ctx.fillRect(tx + 5 * s, ty + 6 * s, 3 * s, 5 * s);
+    }
+
+    function drawVilla(hx) {
+      // Villa bahçe çiti / taş duvarı
+      ctx.fillStyle = '#9b8d7a';
+      ctx.fillRect(hx - 22, 114, 186, 20);
+      for (let sx = hx - 20; sx < hx + 160; sx += 16) {
+        ctx.fillStyle = '#b4a692';
+        ctx.fillRect(sx, 116, 12, 8);
+        ctx.fillStyle = '#7e7160';
+        ctx.fillRect(sx + 4, 125, 10, 7);
+      }
+
+      // Bahçe selvi ağaçları & çalılar
+      drawPixelTree(hx - 26, 78, 1.3);
+      drawPixelTree(hx + 150, 82, 1.2);
+      ctx.fillStyle = '#2d6a3e';
+      ctx.fillRect(hx - 8, 118, 22, 14);
+      ctx.fillRect(hx + 126, 118, 24, 14);
+      ctx.fillStyle = '#479458';
+      ctx.fillRect(hx - 4, 120, 10, 6);
+      ctx.fillRect(hx + 130, 120, 12, 6);
+
+      // Baca + animasyonlu duman
+      ctx.fillStyle = '#7a3b2e';
+      ctx.fillRect(hx + 104, 14, 16, 28);
+      ctx.fillStyle = '#57281e';
+      ctx.fillRect(hx + 102, 12, 20, 4);
+
+      if (tick % 24 === 0 && smokePuffs.length < 6) {
+        smokePuffs.push({ x: hx + 110, y: 10, life: 1 });
+      }
+      for (let i = smokePuffs.length - 1; i >= 0; i--) {
+        const sp = smokePuffs[i];
+        sp.y -= 0.25;
+        sp.x += Math.sin(tick * 0.05 + i) * 0.15;
+        sp.life -= 0.012;
+        ctx.fillStyle = `rgba(255, 255, 255, ${Math.max(0, sp.life * 0.65)})`;
+        ctx.fillRect(Math.round(sp.x), Math.round(sp.y), 6, 4);
+        if (sp.life <= 0) smokePuffs.splice(i, 1);
+      }
+
+      // Villa Ana Gövde (2 katlı krem/taş cephe)
+      ctx.fillStyle = '#e8dcc2';
+      ctx.fillRect(hx + 12, 44, 118, 88);
+      // Cephe taş / sıva texture
+      ctx.fillStyle = '#d9cab0';
+      for (let vy = 48; vy < 130; vy += 10) {
+        for (let vx = hx + 16; vx < hx + 126; vx += 18) {
+          ctx.fillRect(vx + ((vy % 20 === 0) ? 4 : 0), vy, 8, 3);
+        }
+      }
+      // Kat ayrım silmesi
+      ctx.fillStyle = '#b9a68a';
+      ctx.fillRect(hx + 10, 82, 122, 4);
+
+      // Kiremit Çatı (üçgen katmanlı pixel çatı)
+      const roofRows = [
+        { dx: 4, w: 134, y: 40, h: 6 },
+        { dx: 12, w: 118, y: 34, h: 6 },
+        { dx: 22, w: 98, y: 28, h: 6 },
+        { dx: 34, w: 74, y: 22, h: 6 }
+      ];
+      roofRows.forEach((r, idx) => {
+        ctx.fillStyle = idx % 2 === 0 ? '#a83c32' : '#c0483c';
+        ctx.fillRect(hx + r.dx, r.y, r.w, r.h);
+        // Kiremit dokusu
+        ctx.fillStyle = '#852b23';
+        for (let rx = hx + r.dx + 4; rx < hx + r.dx + r.w - 4; rx += 10) {
+          ctx.fillRect(rx, r.y + 2, 4, 4);
+        }
+      });
+      // Çatı alt saçak gölgesi
+      ctx.fillStyle = '#5c3c2e';
+      ctx.fillRect(hx + 8, 44, 126, 4);
+
+      // Üst Kat Balkon & Pencere
+      ctx.fillStyle = '#3c2f23';
+      ctx.fillRect(hx + 26, 54, 24, 24);
+      ctx.fillRect(hx + 76, 54, 34, 26);
+      // Pencere ışığı
+      ctx.fillStyle = '#ffe999';
+      ctx.fillRect(hx + 29, 57, 18, 18);
+      ctx.fillRect(hx + 79, 57, 28, 20);
+
+      const cycle = tick % 360;
+      let winProgress = 0;
+      if (cycle < 110) {
+        winProgress = cycle < 15 ? cycle / 15 : (cycle > 95 ? (110 - cycle) / 15 : 1);
+        drawWindowBug(hx + 29, 57, 18, 18, winProgress);
+      } else if (cycle >= 130 && cycle < 240) {
+        const c2 = cycle - 130;
+        winProgress = c2 < 15 ? c2 / 15 : (c2 > 95 ? (110 - c2) / 15 : 1);
+        drawWindowBug(hx + 79, 57, 28, 20, winProgress);
+      } else if (cycle >= 260 && cycle < 350) {
+        const c3 = cycle - 260;
+        winProgress = c3 < 15 ? c3 / 15 : (c3 > 75 ? (90 - c3) / 15 : 1);
+        drawWindowBug(hx + 75, 97, 36, 20, winProgress);
+      }
+
+      // Pencere çerçeveleri
+      ctx.fillStyle = '#5c3c2e';
+      ctx.fillRect(hx + 37, 57, 2, 18);
+      ctx.fillRect(hx + 29, 65, 18, 2);
+      ctx.fillRect(hx + 92, 57, 2, 20);
+      ctx.fillRect(hx + 79, 66, 28, 2);
+      // Balkon korkuluğu
+      ctx.fillStyle = '#2c241b';
+      ctx.fillRect(hx + 72, 74, 42, 3);
+      for (let bx = hx + 74; bx <= hx + 112; bx += 6) {
+        ctx.fillRect(bx, 74, 2, 9);
+      }
+
+      // Alt Kat Kemerli Ahşap Kapı & Basamaklar (böcek çıkarken açılır)
+      const vDoorOpen = houseDoors[2].timer > 0;
+      ctx.fillStyle = '#4a2e20';
+      ctx.fillRect(hx + 28, 92, 26, 40);
+      if (vDoorOpen) {
+        // Karanlık kapı içi + yana açılmış kapı kanadı
+        ctx.fillStyle = '#1d120b';
+        ctx.fillRect(hx + 31, 95, 20, 37);
+        ctx.fillStyle = '#734832';
+        ctx.fillRect(hx + 31, 95, 6, 37);
+      } else {
+        ctx.fillStyle = '#734832';
+        ctx.fillRect(hx + 31, 95, 20, 37);
+        ctx.fillStyle = '#f5c242';
+        ctx.fillRect(hx + 46, 112, 3, 3); // Kapı kolu
+      }
+      // Giriş basamakları
+      ctx.fillStyle = '#cfc3b0';
+      ctx.fillRect(hx + 24, 128, 34, 4);
+      ctx.fillRect(hx + 20, 132, 42, 4);
+
+      // Alt Kat Geniş Salon Penceresi
+      ctx.fillStyle = '#3c2f23';
+      ctx.fillRect(hx + 72, 94, 42, 26);
+      ctx.fillStyle = '#fff0b3';
+      ctx.fillRect(hx + 75, 97, 36, 20);
+      if (cycle >= 260 && cycle < 350) {
+        drawWindowBug(hx + 75, 97, 36, 20, winProgress);
+      }
+      ctx.fillStyle = '#5c3c2e';
+      ctx.fillRect(hx + 92, 97, 2, 20);
+      ctx.fillRect(hx + 75, 106, 36, 2);
+
+      // Villa bahçe lambası
+      ctx.fillStyle = '#2c241b';
+      ctx.fillRect(hx + 12, 104, 3, 28);
+      ctx.fillStyle = '#ffe066';
+      ctx.fillRect(hx + 10, 99, 7, 6);
+    }
+
+    function drawBackground() {
+      // Uzak dağ / tepe silüetleri (derinlik için)
+      for (let x = 0; x < w; x += 96) {
+        ctx.fillStyle = '#76b39d';
+        ctx.fillRect(x, 38, 96, 54);
+        ctx.fillRect(x + 18, 24, 60, 16);
+        ctx.fillRect(x + 34, 16, 28, 10);
+      }
+
+      // Orta plan yeşil tepeler + pixel doku
+      for (let x = 0; x < w; x += 68) {
+        ctx.fillStyle = '#2d5c37';
+        ctx.fillRect(x, 52, 68, 44);
+        ctx.fillRect(x + 10, 40, 48, 14);
+        ctx.fillStyle = '#3b7547';
+        ctx.fillRect(x + 16, 44, 36, 12);
+        // Tepe pixel dither dokusu
+        ctx.fillStyle = '#4a8c57';
+        ctx.fillRect(x + 22, 46, 6, 4);
+        ctx.fillRect(x + 38, 52, 8, 4);
+        ctx.fillRect(x + 10, 62, 6, 4);
+      }
+
+      // Arka planda küçük pixel çam ağaçları
+      for (let x = 36; x < getVillaX() - 40; x += 150) {
+        drawPixelTree(x, 60, 1);
+      }
+
+      // Dokulu ahşap tarla çiti
+      ctx.fillStyle = '#8c6b39';
+      ctx.fillRect(0, 88, w, 7);
+      ctx.fillRect(0, 106, w, 7);
+      ctx.fillStyle = '#c49f62';
+      ctx.fillRect(0, 88, w, 3);
+      ctx.fillRect(0, 106, w, 3);
+      for (let x = 0; x < w; x += 24) {
+        ctx.fillStyle = '#9c7840';
+        ctx.fillRect(x, 78, 9, 46);
+        ctx.fillStyle = '#d4b375';
+        ctx.fillRect(x + 2, 78, 3, 42);
+        // Çivi detayı
+        ctx.fillStyle = '#3c2f23';
+        ctx.fillRect(x + 4, 90, 2, 2);
+        ctx.fillRect(x + 4, 108, 2, 2);
+      }
+
+      // Çim & Tarla Şeridi (çok tonlu doku + kır çiçekleri)
+      ctx.fillStyle = '#7ed374';
+      ctx.fillRect(0, 118, w, 38);
+      ctx.fillStyle = '#97e38c';
+      ctx.fillRect(0, 118, w, 12);
+      for (let x = 0; x < w; x += 20) {
+        // Çim tutamları
+        ctx.fillStyle = '#4ea84a';
+        ctx.fillRect(x + 4, 124, 4, 5);
+        ctx.fillRect(x + 12, 138, 5, 4);
+        ctx.fillStyle = '#3d8f3a';
+        ctx.fillRect(x + 6, 146, 4, 4);
+        // Küçük sarı / beyaz kır çiçekleri
+        if ((x / 20) % 3 === 0) {
+          ctx.fillStyle = '#fff59d';
+          ctx.fillRect(x + 14, 126, 3, 3);
+        } else if ((x / 20) % 5 === 0) {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(x + 8, 134, 3, 3);
+        }
+      }
+
+      // Sokaktaki diğer büyük 2 katlı evlerin çizimi (camlardan böcek el sallar)
+      function drawSmallHouse(hs) {
+        const x = hs.x;
+        const isFirst = hs.kind === 'small1';
+        const wall = isFirst ? '#f0dec2' : '#d8e6dc';
+        const wallShade = isFirst ? '#dec7a4' : '#bfd4c5';
+        const trim = isFirst ? '#b89f7d' : '#96b09f';
+        const roof1 = isFirst ? '#3d6e70' : '#7a4a4a';
+        const roof2 = isFirst ? '#4e888a' : '#965c5c';
+        const roofDark = isFirst ? '#274b4d' : '#573131';
+        const doorOpen = houseDoors[hs.id].timer > 0;
+
+        // Baca
+        ctx.fillStyle = '#6b4236';
+        ctx.fillRect(x + 86, 16, 14, 24);
+        ctx.fillStyle = '#4a2c24';
+        ctx.fillRect(x + 84, 14, 18, 4);
+
+        // Ana gövde (2 katlı büyük ev)
+        ctx.fillStyle = wall;
+        ctx.fillRect(x, 44, 112, 88);
+        ctx.fillStyle = wallShade;
+        for (let vy = 48; vy < 130; vy += 10) {
+          for (let vx = x + 6; vx < x + 104; vx += 18) {
+            ctx.fillRect(vx + ((vy % 20 === 0) ? 4 : 0), vy, 8, 3);
+          }
+        }
+        // Kat ayrım silmesi
+        ctx.fillStyle = trim;
+        ctx.fillRect(x - 2, 82, 116, 4);
+
+        // Geniş kiremit/katmanlı çatı
+        const rRows = [
+          { dx: -8, w: 128, y: 40, h: 6 },
+          { dx: 0, w: 112, y: 34, h: 6 },
+          { dx: 10, w: 92, y: 28, h: 6 },
+          { dx: 22, w: 68, y: 22, h: 6 }
+        ];
+        rRows.forEach((r, idx) => {
+          ctx.fillStyle = idx % 2 === 0 ? roof1 : roof2;
+          ctx.fillRect(x + r.dx, r.y, r.w, r.h);
+          ctx.fillStyle = roofDark;
+          for (let rx = x + r.dx + 4; rx < x + r.dx + r.w - 4; rx += 10) {
+            ctx.fillRect(rx, r.y + 2, 4, 4);
+          }
+        });
+        ctx.fillStyle = '#4a2e20';
+        ctx.fillRect(x - 4, 44, 120, 4);
+
+        // Pencere ışıkları (üst kat 2 pencere + alt kat geniş pencere)
+        ctx.fillStyle = '#3c2f23';
+        ctx.fillRect(x + 14, 54, 24, 24);
+        ctx.fillRect(x + 68, 54, 30, 24);
+        ctx.fillRect(x + 64, 94, 36, 26);
+
+        ctx.fillStyle = '#ffe999';
+        ctx.fillRect(x + 17, 57, 18, 18);
+        ctx.fillRect(x + 71, 57, 24, 18);
+        ctx.fillStyle = '#fff0b3';
+        ctx.fillRect(x + 67, 97, 30, 20);
+
+        // Her evin kendi zamanlamasıyla camlardan el sallayan böcekler
+        const phaseOffset = isFirst ? 120 : 240;
+        const hCycle = (tick + phaseOffset) % 360;
+        let hp = 0;
+        if (hCycle < 110) {
+          hp = hCycle < 15 ? hCycle / 15 : (hCycle > 95 ? (110 - hCycle) / 15 : 1);
+          drawWindowBug(x + 17, 57, 18, 18, hp);
+        } else if (hCycle >= 130 && hCycle < 240) {
+          const c2 = hCycle - 130;
+          hp = c2 < 15 ? c2 / 15 : (c2 > 95 ? (110 - c2) / 15 : 1);
+          drawWindowBug(x + 71, 57, 24, 18, hp);
+        } else if (hCycle >= 260 && hCycle < 350) {
+          const c3 = hCycle - 260;
+          hp = c3 < 15 ? c3 / 15 : (c3 > 75 ? (90 - c3) / 15 : 1);
+          drawWindowBug(x + 67, 97, 30, 20, hp);
+        }
+
+        // Pencere çerçeveleri
+        ctx.fillStyle = '#5c3c2e';
+        ctx.fillRect(x + 25, 57, 2, 18);
+        ctx.fillRect(x + 17, 65, 18, 2);
+        ctx.fillRect(x + 82, 57, 2, 18);
+        ctx.fillRect(x + 71, 65, 24, 2);
+        ctx.fillRect(x + 81, 97, 2, 20);
+        ctx.fillRect(x + 67, 106, 30, 2);
+
+        // Balkon korkuluğu (üst sağ pencere önü)
+        ctx.fillStyle = '#2c241b';
+        ctx.fillRect(x + 64, 73, 38, 3);
+        for (let bx = x + 66; bx <= x + 100; bx += 6) {
+          ctx.fillRect(bx, 73, 2, 9);
+        }
+
+        // Kapı (böcek çıkarken açılır)
+        ctx.fillStyle = '#4a2e20';
+        ctx.fillRect(x + 28, 92, 26, 40);
+        if (doorOpen) {
+          ctx.fillStyle = '#1b110a';
+          ctx.fillRect(x + 31, 95, 20, 37);
+          ctx.fillStyle = '#8b5a3c';
+          ctx.fillRect(x + 31, 95, 6, 37);
+        } else {
+          ctx.fillStyle = '#8b5a3c';
+          ctx.fillRect(x + 31, 95, 20, 37);
+          ctx.fillStyle = '#f5c242';
+          ctx.fillRect(x + 46, 112, 3, 3);
+        }
+        // Basamaklar
+        ctx.fillStyle = '#c9c5bd';
+        ctx.fillRect(x + 24, 128, 34, 4);
+        ctx.fillRect(x + 20, 132, 42, 4);
+      }
+
+      // Alt Asfalt Yol Katmanı (kaldırım + dokulu asfalt + kesikli şerit çizgisi)
+      ctx.fillStyle = '#c9c5bd';
+      ctx.fillRect(0, 150, w, 9);
+      ctx.fillStyle = '#8f8980';
+      ctx.fillRect(0, 157, w, 3);
+      for (let x = 0; x < w; x += 36) {
+        ctx.fillStyle = '#aba69e';
+        ctx.fillRect(x, 150, 2, 7);
+      }
+
+      ctx.fillStyle = '#3d4248';
+      ctx.fillRect(0, 160, w, 50);
+      ctx.fillStyle = '#2d3136';
+      ctx.fillRect(0, 160, w, 3);
+      // Asfalt pütür / agrega dokusu
+      for (let x = 0; x < w; x += 18) {
+        ctx.fillStyle = '#4a5058';
+        ctx.fillRect(x + 3, 166, 3, 2);
+        ctx.fillRect(x + 11, 174, 4, 2);
+        ctx.fillRect(x + 6, 194, 3, 2);
+        ctx.fillStyle = '#31353b';
+        ctx.fillRect(x + 13, 168, 2, 2);
+        ctx.fillRect(x + 2, 189, 4, 2);
+        ctx.fillRect(x + 14, 200, 3, 2);
+      }
+      // Kesikli sarı/krem şerit çizgileri
+      ctx.fillStyle = '#e8d88a';
+      for (let x = 8; x < w; x += 56) {
+        ctx.fillRect(x, 182, 30, 5);
+      }
+
+      // Ek evler + Sağ tarafta Villa
+      getHouses().forEach((hs) => {
+        if (hs.kind === 'villa') {
+          drawVilla(hs.x);
+        } else {
+          drawSmallHouse(hs);
+        }
+      });
+    }
+
+    function drawBug(b) {
+      ctx.save();
+      ctx.globalAlpha = b.fade;
+      const bx = Math.round(b.x);
+      const by = Math.round(b.y + (b.alive ? Math.sin(b.wiggle) * 1.5 : 0));
+      const legMove = b.alive ? Math.round(Math.sin(b.wiggle * 1.6) * 2) : 0;
+
+      if (b.type === 'beetle') {
+        // Koyu yeşil/kahve parlak kabuklu böcek
+        ctx.fillStyle = '#24120b';
+        ctx.fillRect(bx, by + 1, 14, 9);
+        ctx.fillStyle = '#4f2c1d';
+        ctx.fillRect(bx + 2, by + 2, 10, 7);
+        ctx.fillStyle = '#8a5539';
+        ctx.fillRect(bx + 4, by + 3, 5, 2); // kabuk parıltısı
+      } else if (b.type === 'ant') {
+        // Kırmızımsı/koyu karınca (3 boğumlu)
+        ctx.fillStyle = '#2b140d';
+        ctx.fillRect(bx, by + 3, 4, 4);
+        ctx.fillRect(bx + 5, by + 4, 4, 3);
+        ctx.fillRect(bx + 10, by + 2, 5, 5);
+        ctx.fillStyle = '#6e2c1b';
+        ctx.fillRect(bx + 11, by + 3, 3, 2);
+      } else {
+        // Hamam böceği
+        ctx.fillStyle = '#3b2016';
+        ctx.fillRect(bx, by + 1, 16, 8);
+        ctx.fillStyle = '#733d27';
+        ctx.fillRect(bx + 2, by + 2, 11, 5);
+        ctx.fillStyle = '#9c593b';
+        ctx.fillRect(bx + 4, by + 3, 6, 2);
+      }
+
+      // Antenler & hareketli 6 bacak
+      ctx.fillStyle = '#1f0f09';
+      ctx.fillRect(bx - 3, by - 1, 3, 2);
+      ctx.fillRect(bx - 2, by - 3, 2, 2);
+      ctx.fillRect(bx + 2, by + 9, 2, 3 + legMove);
+      ctx.fillRect(bx + 7, by + 9, 2, 3 - legMove);
+      ctx.fillRect(bx + 12, by + 9, 2, 3 + legMove);
+
+      ctx.restore();
+    }
+
+    function drawBot() {
+      const x = Math.round(bot.x);
+      const bob = bot.sprayTimer > 0 ? 0 : Math.abs(Math.sin(bot.step)) * 3;
+      const y = Math.round(104 - bob);
+
+      ctx.save();
+      if (bot.dir === -1) {
+        ctx.translate(x + 34, 0);
+        ctx.scale(-1, 1);
+      } else {
+        ctx.translate(x, 0);
+      }
+
+      // Anten & yanıp sönen LED
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(15, y - 8, 3, 8);
+      ctx.fillStyle = (Math.floor(tick / 15) % 2 === 0) ? '#22c55e' : '#f5c242';
+      ctx.fillRect(14, y - 11, 5, 4);
+
+      // Sırt basınçlı ilaçlama tankı & hortumu
+      ctx.fillStyle = '#2c241b';
+      ctx.fillRect(-8, y + 12, 12, 22);
+      ctx.fillStyle = '#d98a1c';
+      ctx.fillRect(-6, y + 14, 8, 18);
+      ctx.fillStyle = '#f6d365';
+      ctx.fillRect(-5, y + 16, 3, 12);
+      // Basınç göstergesi
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(-5, y + 10, 5, 4);
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(-4, y + 11, 3, 2);
+      // Hortum
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(2, y + 28, 18, 3);
+
+      // Kafa / Kask
+      ctx.fillStyle = '#2c241b';
+      ctx.fillRect(4, y, 26, 16);
+      ctx.fillStyle = '#eef5f0';
+      ctx.fillRect(6, y + 2, 22, 12);
+      // Kask üstü yeşil şerit
+      ctx.fillStyle = '#2e6b3e';
+      ctx.fillRect(10, y + 2, 14, 3);
+
+      // Parlak vizör & dijital gözler
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(9, y + 6, 18, 8);
+      ctx.fillStyle = bot.sprayTimer > 0 ? '#fde047' : '#5eead4';
+      ctx.fillRect(12, y + 8, 4, 4);
+      ctx.fillRect(19, y + 8, 4, 4);
+      // Vizör yansıması
+      ctx.fillStyle = 'rgba(255,255,255,0.45)';
+      ctx.fillRect(10, y + 7, 3, 2);
+
+      // Gövde (koruyucu beyaz-yeşil zırhlı tulum)
+      ctx.fillStyle = '#2c241b';
+      ctx.fillRect(3, y + 16, 28, 20);
+      ctx.fillStyle = '#f1f5f9';
+      ctx.fillRect(6, y + 18, 22, 16);
+      // Göğüs arması & kemer
+      ctx.fillStyle = '#2e6b3e';
+      ctx.fillRect(12, y + 20, 10, 6);
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(6, y + 30, 22, 3);
+
+      // Kol & sprey tabancası
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(22, y + 20, 10, 6);
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(28, y + 21, 14, 4);
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(40, y + 20, 5, 6);
+
+      // Hareketli ayaklar / çizmeler
+      const legOff = bot.sprayTimer > 0 ? 0 : Math.round(Math.sin(bot.step) * 3);
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(7, 138 + legOff, 8, 10);
+      ctx.fillRect(19, 138 - legOff, 8, 10);
+      ctx.fillStyle = '#2e6b3e';
+      ctx.fillRect(7, 145 + legOff, 9, 3);
+      ctx.fillRect(19, 145 - legOff, 9, 3);
+
+      ctx.restore();
+    }
+
+    function update() {
+      tick++;
+
+      // Kapı açılma sayaçları ve kapıdan böcek çıkışı
+      const houses = getHouses();
+      houses.forEach((hs) => {
+        const st = houseDoors[hs.id];
+        if (st && st.timer > 0) {
+          st.timer--;
+          if (st.timer === 55 && !st.spawned) {
+            spawnBugAt(hs.doorX);
+            st.spawned = true;
+          }
+          if (st.timer === 0) {
+            st.open = false;
+            st.spawned = false;
+          }
+        }
+      });
+
+      ctx.clearRect(0, 0, w, h);
+      drawBackground();
+
+      for (let i = bugs.length - 1; i >= 0; i--) {
+        const b = bugs[i];
+        b.wiggle += 0.22;
+        if (b.alive) {
+          b.x += b.vx;
+          if (b.x < 28 || b.x > w - 40) b.vx *= -1;
+        }
+        drawBug(b);
+
+        if (b.alive && Math.abs(b.x - (bot.x + 17)) < 64) {
+          bot.dir = b.x >= bot.x + 17 ? 1 : -1;
+          bot.sprayTimer = 20;
+          b.alive = false;
+          for (let p = 0; p < 14; p++) {
+            const angle = (Math.random() - 0.5) * 0.6;
+            const spd = 2.0 + Math.random() * 2.5;
+            particles.push({
+              x: bot.x + (bot.dir === 1 ? 44 : -10),
+              y: 126 + (Math.random() - 0.5) * 6,
+              vx: bot.dir * Math.cos(angle) * spd,
+              vy: Math.sin(angle) * spd,
+              size: Math.random() < 0.5 ? 4 : 3,
+              life: 1
+            });
+          }
+        }
+
+        if (!b.alive) {
+          b.fade -= 0.045;
+          if (b.fade <= 0) bugs.splice(i, 1);
+        }
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= 0.038;
+        ctx.fillStyle = p.size === 4
+          ? `rgba(167, 243, 208, ${Math.max(0, p.life)})`
+          : `rgba(224, 242, 254, ${Math.max(0, p.life)})`;
+        ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+
+      if (bot.sprayTimer > 0) {
+        bot.sprayTimer--;
+      } else {
+        // En yakın canlı böceği veya kapısı açılan evi hedef al
+        let targetX = null;
+        let bestDist = Infinity;
+        for (let i = 0; i < bugs.length; i++) {
+          if (!bugs[i].alive) continue;
+          const d = Math.abs(bugs[i].x - (bot.x + 17));
+          if (d < bestDist) {
+            bestDist = d;
+            targetX = bugs[i].x;
+          }
+        }
+        if (targetX === null) {
+          houses.forEach((hs) => {
+            if (houseDoors[hs.id].timer > 0) {
+              targetX = hs.doorX;
+            }
+          });
+        }
+
+        if (targetX !== null) {
+          const diff = targetX - (bot.x + 17);
+          if (Math.abs(diff) > 6) {
+            bot.dir = diff >= 0 ? 1 : -1;
+            bot.x += bot.dir * bot.speed;
+            bot.step += 0.24;
+          }
+        } else {
+          bot.x += bot.dir * (bot.speed * 0.65);
+          bot.step += 0.16;
+          if (bot.x > Math.max(220, w - 80)) bot.dir = -1;
+          if (bot.x < 30) bot.dir = 1;
+        }
+      }
+
+      drawBot();
+      requestAnimationFrame(update);
+    }
+
+    update();
+  </script>
+</body>
+
+</html>
