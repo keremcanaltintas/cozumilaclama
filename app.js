@@ -67,13 +67,12 @@ const carouselImages = [
   "images/ilaclamaResimler/mutfak_ilaclama.jpg",
   "images/ilaclamaResimler/WhatsApp Image 2023-06-13 at 23.22.41.jpeg",
   "images/ilaclamaResimler/isletme_fabrika_ilaclama.jpg",
-  "images/ilaclamaResimler/cozumilaclama.jpeg",
   "images/ilaclamaResimler/restoran_ilaclama.jpg",
-  "images/ilaclamaResimler/yeni_ilaclama_1.jpg",
+  "images/ilaclamaResimler/otel_ilaclama.jpg",
   "images/ilaclamaResimler/ev_ilaclamasi_rehberi.jpg",
   "images/ilaclamaResimler/WhatsApp Image 2023-06-13 at 23.22.46 (1).jpeg",
   "images/ilaclamaResimler/fabrika_ilaclama.jpg",
-  "images/ilaclamaResimler/yeni_ilaclama_2.jpg"
+  "images/ilaclamaResimler/depo_ilaclama.jpg"
 ];
 
 let carouselIndex = 0;
@@ -91,7 +90,7 @@ function updateCarouselImage() {
   setTimeout(() => {
     carouselImage.src = carouselImages[carouselIndex];
     if (galMain) {
-      galMain.classList.toggle('gal-fit', carouselIndex === 2 || carouselIndex === 6);
+      galMain.classList.toggle('gal-fit', carouselIndex === 2 || carouselIndex === 5);
     }
     carouselImage.style.opacity = 1;
   }, 150);
