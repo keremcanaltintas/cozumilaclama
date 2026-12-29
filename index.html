@@ -656,6 +656,9 @@
       height: 100%;
       pointer-events: none;
       z-index: 1500;
+      will-change: transform;
+      transform: translateZ(0);
+      contain: strict;
     }
 
     #ny-overlay {
@@ -2539,43 +2542,75 @@
         setTimeout(placeHat, 400); setTimeout(placeHat, 1500);
       }
 
-      // Kar yağışı (hareketi azalt ayarı açıksa çalışmaz)
+      // Kar yağışı (GPU dostu offscreen sprite ile optimize edildi)
       if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       var c = document.getElementById('ny-snow'), ctx = c.getContext('2d'), w, h, flakes = [];
       function size() { w = c.width = innerWidth; h = c.height = innerHeight; }
-      size(); addEventListener('resize', size);
-      var count = innerWidth < 600 ? 22 : 45;
-      for (var i = 0; i < count; i++) flakes.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 6 + 5, s: Math.random() * 0.7 + 0.4, d: Math.random() * Math.PI * 2, a: Math.random() * Math.PI, v: (Math.random() - 0.5) * 0.02 });
-      // 6 kollu kar tanesi çizer
-      function flake(f) {
-        ctx.save();
-        ctx.translate(f.x, f.y);
-        ctx.rotate(f.a);
-        ctx.lineWidth = Math.max(1.2, f.r / 5);
-        ctx.beginPath();
-        for (var k = 0; k < 6; k++) {
-          ctx.rotate(Math.PI / 3);
-          ctx.moveTo(0, 0); ctx.lineTo(0, f.r);
-          ctx.moveTo(0, f.r * 0.55); ctx.lineTo(f.r * 0.28, f.r * 0.8);
-          ctx.moveTo(0, f.r * 0.55); ctx.lineTo(-f.r * 0.28, f.r * 0.8);
-        }
-        ctx.stroke();
-        ctx.restore();
+      size();
+      var resizeTimer;
+      addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(size, 150);
+      }, { passive: true });
+
+      // Tek bir 6 kollu kar tanesini bir kez offscreen canvas'a çiz (shadowBlur artık her karede çalışmaz)
+      var spriteSize = 36;
+      var sprite = document.createElement('canvas');
+      sprite.width = sprite.height = spriteSize;
+      var sctx = sprite.getContext('2d');
+      var sr = 10;
+      sctx.translate(spriteSize / 2, spriteSize / 2);
+      sctx.strokeStyle = 'rgba(110,170,220,.95)';
+      sctx.lineCap = 'round';
+      sctx.lineWidth = 2;
+      sctx.shadowColor = 'rgba(255,255,255,.9)';
+      sctx.shadowBlur = 3;
+      sctx.beginPath();
+      for (var k = 0; k < 6; k++) {
+        sctx.rotate(Math.PI / 3);
+        sctx.moveTo(0, 0); sctx.lineTo(0, sr);
+        sctx.moveTo(0, sr * 0.55); sctx.lineTo(sr * 0.28, sr * 0.8);
+        sctx.moveTo(0, sr * 0.55); sctx.lineTo(-sr * 0.28, sr * 0.8);
       }
-      (function draw() {
+      sctx.stroke();
+
+      var count = innerWidth < 600 ? 16 : 28;
+      for (var i = 0; i < count; i++) {
+        var r = Math.random() * 6 + 5;
+        flakes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          sz: r * 2.6,
+          s: Math.random() * 0.7 + 0.4,
+          d: Math.random() * Math.PI * 2,
+          a: Math.random() * Math.PI,
+          v: (Math.random() - 0.5) * 0.02
+        });
+      }
+
+      var paused = document.hidden;
+      document.addEventListener('visibilitychange', function () {
+        paused = document.hidden;
+        if (!paused) requestAnimationFrame(draw);
+      });
+
+      function draw() {
+        if (paused) return;
         ctx.clearRect(0, 0, w, h);
-        ctx.strokeStyle = 'rgba(110,170,220,.95)';
-        ctx.lineCap = 'round';
-        ctx.shadowColor = 'rgba(255,255,255,.9)';
-        ctx.shadowBlur = 3;
         for (var i = 0; i < flakes.length; i++) {
           var f = flakes[i];
           f.d += 0.01; f.y += f.s; f.x += Math.sin(f.d) * 0.4; f.a += f.v;
-          if (f.y > h + 12) { f.y = -12; f.x = Math.random() * w; }
-          flake(f);
+          if (f.y > h + 20) { f.y = -20; f.x = Math.random() * w; }
+          var half = f.sz / 2;
+          ctx.save();
+          ctx.translate(f.x, f.y);
+          ctx.rotate(f.a);
+          ctx.drawImage(sprite, -half, -half, f.sz, f.sz);
+          ctx.restore();
         }
         requestAnimationFrame(draw);
-      })();
+      }
+      requestAnimationFrame(draw);
     })();
   </script>
   <!-- ===== YILBAŞI TEMASI HTML + JS (BİTİŞ) ===== -->
