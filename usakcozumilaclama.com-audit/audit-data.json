@@ -1,0 +1,196 @@
+{
+  "meta": {
+    "domain": "usakcozumilaclama.com",
+    "url": "https://usakcozumilaclama.com/",
+    "audit_date": "2026-12-31",
+    "pages_crawled": 5,
+    "html_pages": 5,
+    "sitemap_urls": 5,
+    "data_sources": ["Live HTTPS Crawl", "Local Codebase & Asset Inspection", "WebSearch Grounding"],
+    "unavailable": ["Playwright Screenshots", "Google Search Console API", "CrUX Field Data", "DataForSEO"]
+  },
+  "summary": {
+    "health_score": 68,
+    "business_type": "Local Service",
+    "top_findings": [
+      "Apex domain 307 temporary redirect to www conflicts with non-www canonicals and sitemap",
+      "Off-site NAP address inconsistency between website and Yandex/directories",
+      "Heavy unoptimized media (11.93 MB images/, 697 KB header PNG, duplicate hero MP4, missing lazy-loading on homepage)",
+      "Thin content on all 4 subpages (89-240 words) and missing pest/district landing pages",
+      "Missing HTTP security headers (X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy)"
+    ],
+    "quick_wins": [
+      "Set usakcozumilaclama.com as primary domain in Vercel and 308-redirect www",
+      "Add security headers in vercel.json",
+      "Compress cozum-watermark.png and heavy JPGs to WebP + add loading=lazy on index.html",
+      "Add /llms.txt and unify off-site directory addresses"
+    ]
+  },
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "score": 62,
+      "weight": 22,
+      "what_works": ["HTTPS with HSTS enabled", "Valid robots.txt and sitemap.xml", "308 redirects active for /index1 and /index_yedek"],
+      "findings": [
+        {
+          "title": "307 Temporary Redirect vs Non-WWW Canonical Conflict",
+          "severity": "Critical",
+          "description": "https://usakcozumilaclama.com/ returns 307 to https://www.usakcozumilaclama.com/, while all canonical tags, sitemap.xml, and JSON-LD point to non-www.",
+          "recommendation": "Set usakcozumilaclama.com as primary domain in Vercel and permanently redirect www to non-www.",
+          "effort": "Low",
+          "surface": "Hosting/DNS",
+          "verify_check": "HEAD https://usakcozumilaclama.com/ returns 200 OK and matches rel=canonical."
+        },
+        {
+          "title": "Missing HTTP Security Headers",
+          "severity": "High",
+          "description": "X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, and CSP are absent.",
+          "recommendation": "Add a headers block in vercel.json for all routes.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Verify response headers on live homepage."
+        }
+      ]
+    },
+    {
+      "name": "Content Quality",
+      "score": 64,
+      "weight": 23,
+      "what_works": ["Comprehensive 2,061-word homepage", "9 natural local FAQ items", "Clear TSE/Ministry of Health/WHO positioning"],
+      "findings": [
+        {
+          "title": "Thin Content on All 4 Subpages",
+          "severity": "High",
+          "description": "Subpage word counts are 89 (/referanslarimiz), 160 (/hasere-ve-bocekler), 222 (/hakkimizda), and 240 (/hizmetlerimiz).",
+          "recommendation": "Expand each subpage to 450+ unique words with process details, Ek-1 form info, and local proof.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Word count >= 450 on service/pest/about pages."
+        },
+        {
+          "title": "Missing Dedicated Pest & District Landing Pages",
+          "severity": "High",
+          "description": "No dedicated URLs for high-intent local searches like Uşak tahtakurusu, hamam böceği, Banaz, Eşme.",
+          "recommendation": "Create 6-8 unique landing pages with >=60% unique local content.",
+          "effort": "High",
+          "surface": "Codebase/CMS",
+          "verify_check": "New URLs indexed in GSC and receiving impressions."
+        }
+      ]
+    },
+    {
+      "name": "On-Page SEO",
+      "score": 84,
+      "weight": 20,
+      "what_works": ["Single H1 per page", "Optimal title (37-60 chars) and meta description (137-153 chars) lengths", "Complete OG and Twitter Cards"],
+      "findings": [
+        {
+          "title": "Limited Contextual Internal Linking",
+          "severity": "Medium",
+          "description": "Homepage service and FAQ sections do not link contextually to dedicated subpages.",
+          "recommendation": "Add contextual links from homepage cards and FAQ answers to /hizmetlerimiz and /hasere-ve-bocekler.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Inspect internal link graph on homepage."
+        }
+      ]
+    },
+    {
+      "name": "Schema / Structured Data",
+      "score": 86,
+      "weight": 10,
+      "what_works": ["Valid JSON-LD on all 5 pages", "Complete LocalBusiness with NAP, GeoCoordinates, hasMap, areaServed, OfferCatalog", "BreadcrumbList on all subpages"],
+      "findings": [
+        {
+          "title": "Schema URLs Point to 307 Redirecting Host",
+          "severity": "Medium",
+          "description": "JSON-LD @id and url use non-www while live host serves www.",
+          "recommendation": "Resolved automatically once Vercel primary domain is set to non-www.",
+          "effort": "Low",
+          "surface": "Hosting/DNS",
+          "verify_check": "Rich Results Test passes without redirect warnings."
+        }
+      ]
+    },
+    {
+      "name": "Performance (CWV)",
+      "score": 55,
+      "weight": 10,
+      "what_works": ["Vercel Edge CDN cache HIT", "Fast subpage TTFB (196-244ms)"],
+      "findings": [
+        {
+          "title": "Oversized Media Assets (11.93 MB total, 697 KB Header PNG)",
+          "severity": "High",
+          "description": "cozum-watermark.png is 696.7 KB loaded on every page; depo_ilaclama.jpg is 763.5 KB; duplicate 1.23 MB hero MP4 files.",
+          "recommendation": "Convert images to WebP, resize watermark logo, remove duplicate MP4, and lazy-load homepage below-the-fold images.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Total images/ < 3.5 MB and header badge < 30 KB."
+        }
+      ]
+    },
+    {
+      "name": "AI Search Readiness",
+      "score": 58,
+      "weight": 10,
+      "what_works": ["Already cited in WebSearch grounding for Uşak/Banaz/Eşme pest control queries", "AI bots not blocked in robots.txt"],
+      "findings": [
+        {
+          "title": "Off-Site NAP Address Contradiction",
+          "severity": "Critical",
+          "description": "Website lists Atatürk Blv. Yanyolu No:41 while Yandex/directories list 2. Sağlık Sokak No:42/A and Sarayaltı Mah.",
+          "recommendation": "Standardize address across Yandex Maps, Google Business Profile, and Turkish directories.",
+          "effort": "Low",
+          "surface": "Off-Site Accounts",
+          "verify_check": "WebSearch brand query shows single consistent address."
+        },
+        {
+          "title": "Missing /llms.txt",
+          "severity": "Medium",
+          "description": "https://www.usakcozumilaclama.com/llms.txt returns 404.",
+          "recommendation": "Publish a concise factual /llms.txt summarizing services, service areas, certifications, and contact info.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "GET /llms.txt returns 200 OK."
+        }
+      ]
+    },
+    {
+      "name": "Images",
+      "score": 62,
+      "weight": 5,
+      "what_works": ["100% alt text coverage across all 5 pages", "Lazy loading enabled on subpage grids"],
+      "findings": [
+        {
+          "title": "Homepage Images Lack Lazy Loading & Dimensions",
+          "severity": "High",
+          "description": "All 22 images on index.html lack loading=lazy and explicit width/height attributes.",
+          "recommendation": "Add loading=lazy decoding=async to below-the-fold images and convert to WebP.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Verify non-hero images carry loading=lazy."
+        }
+      ]
+    }
+  ],
+  "offsite_entity": {
+    "canonical_name": "Uşak Çözüm İlaçlama",
+    "alternate_names": ["Çözüm İlaçlama", "Uşak İlaçlama"],
+    "fact_contradictions": [
+      "Website address (Cumhuriyet Mh., Atatürk Blv. Yanyolu No:41) differs from Yandex listings (2. Sağlık Sokak No:42/A and Sarayaltı Mah.)"
+    ]
+  },
+  "limitations": [
+    "Playwright/Chromium visual audit not executed (run /seo setup to enable managed Python/Chromium environment)",
+    "No Google Search Console or CrUX API credentials connected"
+  ],
+  "recheck": {
+    "target_date": "2027-01-30",
+    "checks": [
+      "Verify apex domain returns 200 OK (no 307 redirect)",
+      "Re-check PageSpeed Mobile score and LCP",
+      "Verify GSC indexation and off-site NAP consistency"
+    ]
+  }
+}

@@ -1,0 +1,132 @@
+[
+  {
+    "url": "https://www.usakcozumilaclama.com/",
+    "status": 200,
+    "location": null,
+    "ttfbMs": 695,
+    "bytes": 118580,
+    "title": "Uşak İlaçlama | Çözüm İlaçlama - TSE Belgeli Haşere Kontrolü",
+    "titleLen": 60,
+    "descLen": 147,
+    "canonical": "https://usakcozumilaclama.com/",
+    "h1s": 1,
+    "wordCount": 2061,
+    "imgs": 22,
+    "noAlt": 0,
+    "noLazy": 22,
+    "ldOk": [
+      "OK"
+    ]
+  },
+  {
+    "url": "https://www.usakcozumilaclama.com/hakkimizda",
+    "status": 200,
+    "location": null,
+    "ttfbMs": 244,
+    "bytes": 10498,
+    "title": "Hakkımızda | Uşak Çözüm İlaçlama - TSE Belgeli Hizmet",
+    "titleLen": 53,
+    "descLen": 137,
+    "canonical": "https://usakcozumilaclama.com/hakkimizda",
+    "h1s": 1,
+    "wordCount": 222,
+    "imgs": 2,
+    "noAlt": 0,
+    "noLazy": 2,
+    "ldOk": [
+      "OK"
+    ]
+  },
+  {
+    "url": "https://www.usakcozumilaclama.com/hizmetlerimiz",
+    "status": 200,
+    "location": null,
+    "ttfbMs": 204,
+    "bytes": 10196,
+    "title": "Hizmetlerimiz | Uşak İlaçlama - Çözüm İlaçlama",
+    "titleLen": 46,
+    "descLen": 148,
+    "canonical": "https://usakcozumilaclama.com/hizmetlerimiz",
+    "h1s": 1,
+    "wordCount": 240,
+    "imgs": 2,
+    "noAlt": 0,
+    "noLazy": 2,
+    "ldOk": [
+      "OK"
+    ]
+  },
+  {
+    "url": "https://www.usakcozumilaclama.com/hasere-ve-bocekler",
+    "status": 200,
+    "location": null,
+    "ttfbMs": 211,
+    "bytes": 9526,
+    "title": "Haşere ve Böcek İlaçlama | Uşak Çözüm İlaçlama",
+    "titleLen": 46,
+    "descLen": 153,
+    "canonical": "https://usakcozumilaclama.com/hasere-ve-bocekler",
+    "h1s": 1,
+    "wordCount": 160,
+    "imgs": 8,
+    "noAlt": 0,
+    "noLazy": 2,
+    "ldOk": [
+      "OK"
+    ]
+  },
+  {
+    "url": "https://www.usakcozumilaclama.com/referanslarimiz",
+    "status": 200,
+    "location": null,
+    "ttfbMs": 196,
+    "bytes": 9242,
+    "title": "Referanslarımız | Uşak Çözüm İlaçlama",
+    "titleLen": 37,
+    "descLen": 139,
+    "canonical": "https://usakcozumilaclama.com/referanslarimiz",
+    "h1s": 1,
+    "wordCount": 89,
+    "imgs": 14,
+    "noAlt": 0,
+    "noLazy": 2,
+    "ldOk": [
+      "OK"
+    ]
+  },
+  {
+    "url": "https://www.usakcozumilaclama.com/robots.txt",
+    "status": 200,
+    "location": null,
+    "ttfbMs": 192,
+    "bytes": 167
+  },
+  {
+    "url": "https://www.usakcozumilaclama.com/sitemap.xml",
+    "status": 200,
+    "location": null,
+    "ttfbMs": 183,
+    "bytes": 980
+  },
+  {
+    "url": "https://www.usakcozumilaclama.com/llms.txt",
+    "status": 404,
+    "location": null,
+    "ttfbMs": 63,
+    "bytes": 79
+  },
+  {
+    "url": "https://www.usakcozumilaclama.com/index1",
+    "status": 308,
+    "location": "/",
+    "ttfbMs": 72,
+    "bytes": 15
+  },
+  {
+    "url": "https://www.usakcozumilaclama.com/index_yedek",
+    "status": 308,
+    "location": "/",
+    "ttfbMs": 62,
+    "bytes": 15
+  }
+]

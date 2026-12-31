@@ -68,11 +68,11 @@ const carouselImages = [
   "images/ilaclamaResimler/WhatsApp Image 2023-06-13 at 23.22.41.jpeg",
   "images/ilaclamaResimler/isletme_fabrika_ilaclama.jpg",
   "images/ilaclamaResimler/restoran_ilaclama.jpg",
-  "images/ilaclamaResimler/otel_ilaclama.jpg",
+  "images/ilaclamaResimler/otel_ilaclama.webp",
   "images/ilaclamaResimler/ev_ilaclamasi_rehberi.jpg",
   "images/ilaclamaResimler/WhatsApp Image 2023-06-13 at 23.22.46 (1).jpeg",
   "images/ilaclamaResimler/fabrika_ilaclama.jpg",
-  "images/ilaclamaResimler/depo_ilaclama.jpg"
+  "images/ilaclamaResimler/depo_ilaclama.webp"
 ];
 
 let carouselIndex = 0;
