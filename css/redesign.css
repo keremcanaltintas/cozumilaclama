@@ -125,7 +125,17 @@ header.sh {
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
-  transition: box-shadow .3s
+  transition: transform .28s ease, box-shadow .3s
+}
+
+body.subpage header.sh {
+  background: #ffffff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+header.sh.sh-hide {
+  transform: translateY(-105%);
 }
 
 header.sh.s {

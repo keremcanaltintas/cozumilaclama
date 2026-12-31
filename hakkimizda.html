@@ -51,19 +51,33 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
   <link rel="stylesheet" href="/css/style.css?v=6.0" />
-  <link rel="stylesheet" href="/css/redesign.css?v=1.2" />
+  <link rel="stylesheet" href="/css/redesign.css?v=1.3" />
   <style>
     body {
       font-family: 'Poppins', sans-serif;
       color: #1f2e27;
-      background: #f8fdf9;
+      background: #f5fbf7;
       margin: 0;
     }
     .about-hero {
-      padding: clamp(6.5rem, 11vw, 8.5rem) 1.5rem 3.5rem;
-      background: linear-gradient(135deg, #0e3023 0%, #1D976C 100%);
+      padding: clamp(5.5rem, 9vw, 7.5rem) 1.5rem 4rem;
+      background: radial-gradient(circle at 80% 20%, rgba(45, 212, 146, .22), transparent 50%),
+                  linear-gradient(135deg, #0b261c 0%, #145c41 55%, #1D976C 100%);
       color: #fff;
       text-align: center;
+    }
+    .pg-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.25);
+      padding: .35rem .95rem;
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .03em;
+      margin-bottom: 1rem;
     }
     .about-hero h1 {
       font-family: 'Montserrat', sans-serif;
@@ -74,22 +88,58 @@
     .about-hero p {
       max-width: 720px;
       margin: 0 auto;
-      font-size: 1.05rem;
+      font-size: 1.03rem;
       line-height: 1.7;
-      opacity: .94;
+      opacity: .93;
     }
+    .trust-strip {
+      max-width: 1020px;
+      margin: -2.1rem auto 1.5rem;
+      padding: 0 1.25rem;
+      position: relative;
+      z-index: 2;
+    }
+    .trust-strip-in {
+      background: #fff;
+      border: 1px solid #d9ece0;
+      border-radius: 20px;
+      padding: 1.2rem 1.5rem;
+      box-shadow: 0 16px 40px rgba(14, 48, 35, .09);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1rem;
+      text-align: center;
+    }
+    .trust-stat strong { display: block; font-family: 'Montserrat', sans-serif; font-size: 1.25rem; color: #0e3023; }
+    .trust-stat span { font-size: .84rem; color: #52685e; }
     .about-wrap {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 3.5rem 1.5rem 4.5rem;
+      padding: 1.5rem 1.5rem 4.5rem;
     }
     .about-card {
       background: #fff;
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 2rem;
-      box-shadow: 0 14px 36px rgba(14, 48, 35, .07);
-      margin-bottom: 2rem;
-      border: 1px solid #e6f2eb;
+      box-shadow: 0 12px 34px rgba(14, 48, 35, .06);
+      margin-bottom: 1.8rem;
+      border: 1px solid #dfeee5;
+      position: relative;
+      overflow: hidden;
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .about-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, #1D976C, #52c997);
+      opacity: .75;
+    }
+    .about-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(14, 48, 35, .1);
+      border-color: #b7dfc8;
     }
     .about-card h2 {
       font-family: 'Montserrat', sans-serif;
@@ -191,7 +241,7 @@
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 
-<body>
+<body class="subpage">
   <header class="sh" id="siteHeader">
     <div class="sh-in">
       <a class="sh-logo" href="/">
@@ -205,6 +255,7 @@
         <a href="/hizmetlerimiz">Hizmetlerimiz</a>
         <a href="/hasere-ve-bocekler">Haşereler ve Böcekler</a>
         <a href="/referanslarimiz">Referanslarımız</a>
+        <a href="/#faq">SSS</a>
         <a href="tel:05337356443" class="sh-cta"><i class="bi bi-telephone-fill"></i> Hemen Ara</a>
       </nav>
       <button class="sh-burg" id="shBurg" type="button" aria-label="Menüyü aç" aria-expanded="false">
@@ -214,9 +265,19 @@
   </header>
 
   <section class="about-hero">
+    <div class="pg-eyebrow"><i class="bi bi-award-fill"></i> TSE Belgeli &amp; Sağlık Bakanlığı Onaylı</div>
     <h1>Hakkımızda</h1>
     <p>Uşak ve çevre illerde TSE belgeli, Sağlık Bakanlığı onaylı profesyonel böcek, haşere ve kemirgen ilaçlama çözümleri.</p>
   </section>
+
+  <div class="trust-strip">
+    <div class="trust-strip-in">
+      <div class="trust-stat"><strong>TSE Belgeli</strong><span>Standartlara tam uyum</span></div>
+      <div class="trust-stat"><strong>WHO &amp; Bakanlık</strong><span>Ruhsatlı biyosidal ürünler</span></div>
+      <div class="trust-stat"><strong>Ek-1 Raporlu</strong><span>Resmi uygulama belgesi</span></div>
+      <div class="trust-stat"><strong>7/24 Servis</strong><span>Uşak ve çevre illerde</span></div>
+    </div>
+  </div>
 
   <main class="about-wrap">
     <article class="about-card">
@@ -332,7 +393,12 @@
     </p>
   </footer>
 
-  <script src="/js/redesign.js"></script>
+  <a class="whatsappIconLink" href="https://wa.me/905337356443" target="_blank" rel="noopener noreferrer">
+    <i class="bi bi-whatsapp"></i>
+    <span>Canlı Destek</span>
+  </a>
+
+  <script src="/js/redesign.js?v=1.3"></script>
 </body>
 
 </html>

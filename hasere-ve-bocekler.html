@@ -50,15 +50,41 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
   <link rel="stylesheet" href="/css/style.css?v=6.0" />
-  <link rel="stylesheet" href="/css/redesign.css?v=1.2" />
+  <link rel="stylesheet" href="/css/redesign.css?v=1.3" />
   <style>
-    body { font-family: 'Poppins', sans-serif; color: #1f2e27; background: #f8fdf9; margin: 0; }
-    .pg-hero { padding: clamp(6.5rem, 11vw, 8.5rem) 1.5rem 3.5rem; background: linear-gradient(135deg, #0e3023 0%, #1D976C 100%); color: #fff; text-align: center; }
+    body { font-family: 'Poppins', sans-serif; color: #1f2e27; background: #f5fbf7; margin: 0; }
+    .pg-hero {
+      padding: clamp(5.5rem, 9vw, 7.5rem) 1.5rem 4rem;
+      background: radial-gradient(circle at 80% 20%, rgba(45, 212, 146, .22), transparent 50%),
+                  linear-gradient(135deg, #0b261c 0%, #145c41 55%, #1D976C 100%);
+      color: #fff;
+      text-align: center;
+    }
+    .pg-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.25);
+      padding: .35rem .95rem;
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .03em;
+      margin-bottom: 1rem;
+    }
     .pg-hero h1 { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: clamp(2rem, 4.5vw, 3rem); margin: 0 0 .8rem; }
-    .pg-hero p { max-width: 720px; margin: 0 auto; font-size: 1.05rem; line-height: 1.7; opacity: .94; }
-    .pg-wrap { max-width: 1140px; margin: 0 auto; padding: 3.5rem 1.5rem 4.5rem; }
+    .pg-hero p { max-width: 720px; margin: 0 auto; font-size: 1.03rem; line-height: 1.7; opacity: .93; }
+    .trust-strip { max-width: 1020px; margin: -2.1rem auto 1.5rem; padding: 0 1.25rem; position: relative; z-index: 2; }
+    .trust-strip-in { background: #fff; border: 1px solid #d9ece0; border-radius: 20px; padding: 1.2rem 1.5rem; box-shadow: 0 16px 40px rgba(14, 48, 35, .09); display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; text-align: center; }
+    .trust-stat strong { display: block; font-family: 'Montserrat', sans-serif; font-size: 1.25rem; color: #0e3023; }
+    .trust-stat span { font-size: .84rem; color: #52685e; }
+    .pg-wrap { max-width: 1140px; margin: 0 auto; padding: 1.5rem 1.5rem 4.5rem; }
     .bug-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
-    .bug-card { background: #fff; border: 1px solid #e2efe7; border-radius: 22px; padding: 2rem 1.6rem; text-align: center; box-shadow: 0 12px 32px rgba(14, 48, 35, .06); }
+    .bug-card { background: #fff; border: 1px solid #dfeee5; border-radius: 22px; padding: 2rem 1.6rem; text-align: center; box-shadow: 0 10px 28px rgba(14, 48, 35, .05); position: relative; overflow: hidden; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+    .bug-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, #1D976C, #52c997); opacity: 0; transition: opacity .22s ease; }
+    .bug-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(14, 48, 35, .11); border-color: #b7dfc8; }
+    .bug-card:hover::before { opacity: 1; }
     .bug-circle { width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 1.2rem; overflow: hidden; background: #f2faf5; border: 3px solid #cce8d6; display: grid; place-items: center; }
     .bug-circle img { width: 100%; height: 100%; object-fit: contain; padding: 12px; mix-blend-mode: multiply; }
     .bug-circle img.contain { object-fit: contain; padding: 12px; }
@@ -78,7 +104,7 @@
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 
-<body>
+<body class="subpage">
   <header class="sh" id="siteHeader">
     <div class="sh-in">
       <a class="sh-logo" href="/">
@@ -92,6 +118,7 @@
         <a href="/hizmetlerimiz">Hizmetlerimiz</a>
         <a href="/hasere-ve-bocekler" aria-current="page">Haşereler ve Böcekler</a>
         <a href="/referanslarimiz">Referanslarımız</a>
+        <a href="/#faq">SSS</a>
         <a href="tel:05337356443" class="sh-cta"><i class="bi bi-telephone-fill"></i> Hemen Ara</a>
       </nav>
       <button class="sh-burg" id="shBurg" type="button" aria-label="Menüyü aç" aria-expanded="false">
@@ -101,9 +128,19 @@
   </header>
 
   <section class="pg-hero">
+    <div class="pg-eyebrow"><i class="bi bi-bug-fill"></i> Türe Özel Biyosidal Mücadele Rehberi</div>
     <h1>Haşere ve Böcekler</h1>
     <p>Uşak ve çevre illerde her türlü haşere, böcek ve kemirgene karşı TSE belgeli ve Sağlık Bakanlığı onaylı profesyonel çözümler.</p>
   </section>
+
+  <div class="trust-strip">
+    <div class="trust-strip-in">
+      <div class="trust-stat"><strong>Türe Özel Yöntem</strong><span>Jel, ULV ve bariyer sistemi</span></div>
+      <div class="trust-stat"><strong>Kesin Sonuç</strong><span>Kaynağında kalıcı çözüm</span></div>
+      <div class="trust-stat"><strong>Çocuk &amp; Evcil Dostu</strong><span>Bakanlık onaylı formüller</span></div>
+      <div class="trust-stat"><strong>7/24 Acil Ekip</strong><span>Aynı gün müdahale</span></div>
+    </div>
+  </div>
 
   <main class="pg-wrap">
     <div class="bug-grid">
@@ -180,7 +217,12 @@
       <a href="/referanslarimiz">Referanslarımız</a>
     </p>
   </footer>
-  <script src="/js/redesign.js"></script>
+  <a class="whatsappIconLink" href="https://wa.me/905337356443" target="_blank" rel="noopener noreferrer">
+    <i class="bi bi-whatsapp"></i>
+    <span>Canlı Destek</span>
+  </a>
+
+  <script src="/js/redesign.js?v=1.3"></script>
 </body>
 
 </html>

@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var hd = document.getElementById('siteHeader'), bar = document.getElementById('shBar');
-  var nav = document.getElementById('shNav'), bg = document.getElementById('shBurger');
+  var nav = document.getElementById('shNav'), bg = document.getElementById('shBurger') || document.getElementById('shBurg');
 
   function closeNav() { if (!nav) return; nav.classList.remove('o'); bg && bg.setAttribute('aria-expanded', 'false'); }
   if (bg && nav) {
@@ -14,13 +14,27 @@
     window.addEventListener('resize', function () { if (window.innerWidth > 1060) closeNav(); });
   }
 
-  /* hero scroll + parallax */
+  /* hero scroll + parallax + akıllı header (alt sayfalarda aşağı inince gizlen, yukarı çıkınca görün) */
   var hero = document.getElementById('hx'), inn = document.getElementById('hx-in');
-  var p = 0, rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var p = 0, lastY = window.scrollY || 0, rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var smartHeader = document.body.classList.contains('subpage') || !hero;
 
   function onScroll() {
     var y = window.scrollY || document.documentElement.scrollTop;
-    if (hd) hd.classList.toggle('s', y > 10);
+    if (hd) {
+      hd.classList.toggle('s', y > 10);
+      if (smartHeader) {
+        var menuOpen = nav && nav.classList.contains('o');
+        if (y <= 80 || menuOpen) {
+          hd.classList.remove('sh-hide');
+        } else if (y > lastY + 6 && y > 110) {
+          hd.classList.add('sh-hide');
+        } else if (y < lastY - 4) {
+          hd.classList.remove('sh-hide');
+        }
+      }
+    }
+    lastY = y;
     if (bar) { var m = document.documentElement.scrollHeight - window.innerHeight; bar.style.width = (m > 0 ? y / m * 100 : 0) + '%'; }
     if (hero && inn) {
       var h = hero.offsetHeight; p = Math.min(Math.max(y - hero.offsetTop, 0) / h, 1);
