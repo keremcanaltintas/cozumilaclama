@@ -52,17 +52,188 @@
   <link rel="stylesheet" href="/css/style.css?v=6.0" />
   <link rel="stylesheet" href="/css/redesign.css?v=1.2" />
   <style>
-    body { font-family: 'Poppins', sans-serif; color: #1f2e27; background: #f8fdf9; margin: 0; }
-    .pg-hero { padding: clamp(6.5rem, 11vw, 8.5rem) 1.5rem 3.5rem; background: linear-gradient(135deg, #0e3023 0%, #1D976C 100%); color: #fff; text-align: center; }
+    body { font-family: 'Poppins', sans-serif; color: #1f2e27; background: #f5fbf7; margin: 0; }
+    .pg-hero {
+      padding: clamp(5.5rem, 9vw, 7.5rem) 1.5rem 4rem;
+      background: radial-gradient(circle at 80% 20%, rgba(45, 212, 146, .22), transparent 50%),
+                  linear-gradient(135deg, #0b261c 0%, #145c41 55%, #1D976C 100%);
+      color: #fff;
+      text-align: center;
+      position: relative;
+    }
+    .pg-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.25);
+      padding: .35rem .95rem;
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .03em;
+      margin-bottom: 1rem;
+    }
     .pg-hero h1 { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: clamp(2rem, 4.5vw, 3rem); margin: 0 0 .8rem; }
-    .pg-hero p { max-width: 720px; margin: 0 auto; font-size: 1.05rem; line-height: 1.7; opacity: .94; }
-    .pg-wrap { max-width: 1140px; margin: 0 auto; padding: 3.5rem 1.5rem 4.5rem; }
-    .ref-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.3rem; }
-    .ref-card { background: #fff; border: 1px solid #e2efe7; border-radius: 18px; padding: 1.6rem 1.2rem; text-align: center; box-shadow: 0 10px 26px rgba(14, 48, 35, .05); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .9rem; }
-    .ref-logo { width: 100%; height: 90px; display: flex; align-items: center; justify-content: center; }
-    .ref-logo img { max-width: 85%; max-height: 85%; object-fit: contain; }
-    .ref-card h2 { font-family: 'Montserrat', sans-serif; font-size: 1.05rem; color: #0e3023; margin: 0; }
-    .pg-cta { display: flex; flex-wrap: wrap; gap: .9rem; justify-content: center; margin-top: 2.6rem; }
+    .pg-hero p { max-width: 720px; margin: 0 auto; font-size: 1.03rem; line-height: 1.7; opacity: .93; }
+
+    .trust-strip {
+      max-width: 1020px;
+      margin: -2.1rem auto 2rem;
+      padding: 0 1.25rem;
+      position: relative;
+      z-index: 2;
+    }
+    .trust-strip-in {
+      background: #fff;
+      border: 1px solid #d9ece0;
+      border-radius: 20px;
+      padding: 1.2rem 1.5rem;
+      box-shadow: 0 16px 40px rgba(14, 48, 35, .09);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1rem;
+      text-align: center;
+    }
+    .trust-stat strong { display: block; font-family: 'Montserrat', sans-serif; font-size: 1.35rem; color: #0e3023; }
+    .trust-stat span { font-size: .84rem; color: #52685e; }
+
+    .pg-wrap { max-width: 1160px; margin: 0 auto; padding: 1rem 1.5rem 4.5rem; }
+
+    .ref-filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .55rem;
+      margin-bottom: 2rem;
+    }
+    .ref-filter {
+      appearance: none;
+      border: 1px solid #cfe5d8;
+      background: #fff;
+      color: #254437;
+      padding: .55rem 1.15rem;
+      border-radius: 999px;
+      font: 600 .88rem 'Poppins', sans-serif;
+      cursor: pointer;
+      transition: all .2s ease;
+    }
+    .ref-filter:hover { border-color: #1D976C; color: #0e7a55; }
+    .ref-filter.active {
+      background: #1D976C;
+      border-color: #1D976C;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(29, 151, 108, .28);
+    }
+
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 1.35rem;
+    }
+    .ref-card {
+      background: #fff;
+      border: 1px solid #dfeee5;
+      border-radius: 22px;
+      padding: 1.4rem;
+      box-shadow: 0 10px 28px rgba(14, 48, 35, .05);
+      display: flex;
+      flex-direction: column;
+      gap: .85rem;
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .ref-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, #1D976C, #52c997);
+      opacity: 0;
+      transition: opacity .22s ease;
+    }
+    .ref-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(14, 48, 35, .11);
+      border-color: #b7dfc8;
+    }
+    .ref-card:hover::before { opacity: 1; }
+    .ref-card.is-hidden { display: none; }
+
+    .ref-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+    }
+    .ref-badge {
+      font-size: .74rem;
+      font-weight: 600;
+      padding: .28rem .72rem;
+      border-radius: 999px;
+      background: #eaf7f0;
+      color: #0e6949;
+      border: 1px solid #cde9d9;
+    }
+    .ref-verified {
+      color: #1D976C;
+      font-size: .82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: .25rem;
+    }
+
+    .ref-logo {
+      width: 100%;
+      height: 112px;
+      border-radius: 16px;
+      background: #f7fbf9;
+      border: 1px solid #eaf3ee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+    .ref-logo img {
+      max-width: 82%;
+      max-height: 82%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .ref-logo img.blend { mix-blend-mode: multiply; }
+    .ref-logo img.cover { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: cover; border-radius: 10px; }
+
+    .ref-card h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #0e3023;
+      margin: 0;
+    }
+    .ref-desc {
+      margin: 0;
+      font-size: .86rem;
+      line-height: 1.6;
+      color: #51675d;
+    }
+
+    .ref-info-box {
+      background: #fff;
+      border: 1px solid #cce8d6;
+      border-radius: 22px;
+      padding: 2rem;
+      margin-top: 2.6rem;
+      box-shadow: 0 12px 32px rgba(14, 48, 35, .05);
+    }
+    .ref-info-box h2 { font-family: 'Montserrat', sans-serif; font-size: 1.35rem; color: #0e3023; margin: 0 0 .85rem; }
+    .ref-info-box p { color: #3f544a; line-height: 1.75; margin: 0 0 .9rem; }
+    .ref-info-box p:last-child { margin-bottom: 0; }
+
+    .pg-cta { display: flex; flex-wrap: wrap; gap: .9rem; justify-content: center; margin-top: 2.4rem; }
     .pg-cta a { padding: .85rem 1.7rem; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .95rem; }
     .cta-primary { background: #1D976C; color: #fff; }
     .cta-outline { background: #fff; color: #0e7a55; border: 2px solid #1D976C; }
@@ -80,9 +251,9 @@
   <header class="sh" id="siteHeader">
     <div class="sh-in">
       <a class="sh-logo" href="/">
-        <img src="/images/ilaclamaResimler/logo-1.webp" alt="Uşak Çözüm İlaçlama"  fetchpriority="high" />
+        <img src="/images/ilaclamaResimler/logo-1.webp" alt="Uşak Çözüm İlaçlama" fetchpriority="high" />
         <span class="sh-logo-sep" aria-hidden="true"></span>
-        <img src="/images/bgImages/cozum-watermark.webp" alt="Uşak Çözüm İlaçlama" class="sh-logo-badge"  fetchpriority="high" />
+        <img src="/images/bgImages/cozum-watermark.webp" alt="Uşak Çözüm İlaçlama" class="sh-logo-badge" fetchpriority="high" />
       </a>
       <nav class="sh-nav" id="shNav" aria-label="Ana menü">
         <a href="/">Ana Sayfa</a>
@@ -99,36 +270,124 @@
   </header>
 
   <section class="pg-hero">
+    <div class="pg-eyebrow"><i class="bi bi-patch-check-fill"></i> TSE Belgeli &amp; HACCP Uyumlu Çözüm Ortağı</div>
     <h1>Referanslarımız</h1>
-    <p>Uşak ve çevre illerde kamu kurumları, oteller, sanayi tesisleri ve seçkin işletmelerin güvendiği haşere kontrol ortağı.</p>
+    <p>Uşak ve çevre illerde kamu kurumları, zincir oteller, sanayi tesisleri ve seçkin işletmelerin güvendiği profesyonel haşere kontrol ortağı.</p>
   </section>
 
+  <div class="trust-strip">
+    <div class="trust-strip-in">
+      <div class="trust-stat"><strong>Kamu &amp; Belediye</strong><span>Resmi kurum standartları</span></div>
+      <div class="trust-stat"><strong>5 Yıldızlı Oteller</strong><span>Kokusuz &amp; gizli periyodik bakım</span></div>
+      <div class="trust-stat"><strong>Gıda &amp; Kafeler</strong><span>HACCP uyumlu Ek-1 raporlama</span></div>
+      <div class="trust-stat"><strong>Sanayi &amp; Çiftlik</strong><span>Kemirgen &amp; larvasit kontrolü</span></div>
+    </div>
+  </div>
+
   <main class="pg-wrap">
-    <div class="ref-grid">
-      <article class="ref-card"><div class="ref-logo"><img src="/images/brands/b1.webp" alt="Uşak Belediyesi" loading="lazy" decoding="async" /></div><h2>Uşak Belediyesi</h2></article>
-      <article class="ref-card"><div class="ref-logo"><img src="/images/brands/b2.webp" alt="Dabbagh Group" loading="lazy" decoding="async" /></div><h2>Dabbagh Group</h2></article>
-      <article class="ref-card"><div class="ref-logo"><img src="/images/brands/b7.webp" alt="Anemon Oteller Grubu" loading="lazy" decoding="async" /></div><h2>Anemon Hotels</h2></article>
-      <article class="ref-card"><div class="ref-logo"><img src="/images/brands/b10.webp" alt="Sheraton Hotel" loading="lazy" decoding="async" /></div><h2>Sheraton Hotel</h2></article>
-      <article class="ref-card"><div class="ref-logo"><img src="/images/brands/b11.webp" alt="Chocolabs Coffee" loading="lazy" decoding="async" /></div><h2>Chocolabs Coffee</h2></article>
-      <article class="ref-card"><div class="ref-logo"><img src="/images/brands/b6.webp" alt="Mutfak Cafe" loading="lazy" decoding="async" /></div><h2>Mutfak Cafe</h2></article>
-      <article class="ref-card"><div class="ref-logo"><img src="/images/brands/b9.webp" alt="Lumberjack Cafe" loading="lazy" decoding="async" /></div><h2>Lumberjack Cafe</h2></article>
-      <article class="ref-card"><div class="ref-logo"><img src="/images/brands/b12.webp" alt="Soulmate Coffee" loading="lazy" decoding="async" /></div><h2>Soulmate Coffee</h2></article>
-      <article class="ref-card"><div class="ref-logo"><img src="/images/brands/b14.webp" alt="Espressolab" loading="lazy" decoding="async" /></div><h2>Espressolab</h2></article>
-      <article class="ref-card"><div class="ref-logo"><img src="/images/brands/b15.webp" alt="Koala Cafe" loading="lazy" decoding="async" /></div><h2>Koala Cafe</h2></article>
-      <article class="ref-card"><div class="ref-logo"><img src="/images/brands/b13.webp" alt="TreeHouse Cafe" loading="lazy" decoding="async" /></div><h2>TreeHouse Cafe</h2></article>
-      <article class="ref-card"><div class="ref-logo"><img src="/images/brands/b4.jpeg" alt="Kanyon Hayvancılık" loading="lazy" decoding="async" /></div><h2>Kanyon Çiftlik</h2></article>
+    <div class="ref-filters" role="tablist" aria-label="Sektör filtresi">
+      <button class="ref-filter active" type="button" data-cat="all">Tümü (12)</button>
+      <button class="ref-filter" type="button" data-cat="kamu">Kamu &amp; Sanayi</button>
+      <button class="ref-filter" type="button" data-cat="otel">Otel &amp; Konaklama</button>
+      <button class="ref-filter" type="button" data-cat="kafe">Kafe &amp; Restoran</button>
     </div>
 
-    <section style="background:#fff;border:1px solid #cce8d6;border-radius:18px;padding:1.8rem;margin-top:2.2rem;">
-      <h2 style="font-family:'Montserrat',sans-serif;font-size:1.35rem;color:#0e3023;margin:0 0 .85rem;">Kurumsal İşletmeler Neden Çözüm İlaçlama'yı Tercih Ediyor?</h2>
-      <p style="color:#3f544a;line-height:1.75;margin:0 0 .9rem;">
+    <div class="ref-grid" id="refGrid">
+      <article class="ref-card" data-cat="kamu">
+        <div class="ref-top"><span class="ref-badge">Kamu Kurumu</span><span class="ref-verified"><i class="bi bi-shield-check"></i> TSE</span></div>
+        <div class="ref-logo"><img src="/images/brands/b1.webp" alt="Uşak Belediyesi" class="blend" loading="lazy" decoding="async" /></div>
+        <h2>Uşak Belediyesi</h2>
+        <p class="ref-desc">Kamu hizmet binaları ve ortak kullanım alanlarında düzenli haşere kontrolü ve hijyen desteği.</p>
+      </article>
+
+      <article class="ref-card" data-cat="otel">
+        <div class="ref-top"><span class="ref-badge">Otel &amp; Konaklama</span><span class="ref-verified"><i class="bi bi-shield-check"></i> HACCP</span></div>
+        <div class="ref-logo"><img src="/images/brands/b10.webp" alt="Sheraton Hotel" loading="lazy" decoding="async" /></div>
+        <h2>Sheraton Hotel</h2>
+        <p class="ref-desc">Konaklama odaları, mutfak ve ortak alanlar için kokusuz, misafir akışını aksatmayan periyodik bakım.</p>
+      </article>
+
+      <article class="ref-card" data-cat="otel">
+        <div class="ref-top"><span class="ref-badge">Otel &amp; Konaklama</span><span class="ref-verified"><i class="bi bi-shield-check"></i> HACCP</span></div>
+        <div class="ref-logo"><img src="/images/brands/b7.webp" alt="Anemon Oteller Grubu" class="blend" loading="lazy" decoding="async" /></div>
+        <h2>Anemon Hotels</h2>
+        <p class="ref-desc">Yüksek misafir hijyen standartlarına uygun aylık haşere takip ve Ek-1 raporlama hizmeti.</p>
+      </article>
+
+      <article class="ref-card" data-cat="kamu">
+        <div class="ref-top"><span class="ref-badge">Sanayi &amp; Grup</span><span class="ref-verified"><i class="bi bi-shield-check"></i> IPM</span></div>
+        <div class="ref-logo"><img src="/images/brands/b2.webp" alt="Dabbagh Group" class="cover" loading="lazy" decoding="async" /></div>
+        <h2>Dabbagh Group</h2>
+        <p class="ref-desc">Tesis ve depo alanlarında kemirgen istasyon haritalandırması ve endüstriyel haşere bariyeri.</p>
+      </article>
+
+      <article class="ref-card" data-cat="kafe">
+        <div class="ref-top"><span class="ref-badge">Zincir Kafe</span><span class="ref-verified"><i class="bi bi-shield-check"></i> HACCP</span></div>
+        <div class="ref-logo"><img src="/images/brands/b14.webp" alt="Espressolab" class="blend" loading="lazy" decoding="async" /></div>
+        <h2>Espressolab</h2>
+        <p class="ref-desc">Gıda hazırlık alanlarında kokusuz jel uygulama ve periyodik hijyen denetim desteği.</p>
+      </article>
+
+      <article class="ref-card" data-cat="kafe">
+        <div class="ref-top"><span class="ref-badge">Kafe &amp; Tatlı</span><span class="ref-verified"><i class="bi bi-shield-check"></i> HACCP</span></div>
+        <div class="ref-logo"><img src="/images/brands/b11.webp" alt="Chocolabs Coffee" class="blend" loading="lazy" decoding="async" /></div>
+        <h2>Chocolabs Coffee</h2>
+        <p class="ref-desc">Mutfak ve servis alanlarında yürüyen haşereye karşı kokusuz, leke bırakmayan koruma.</p>
+      </article>
+
+      <article class="ref-card" data-cat="kafe">
+        <div class="ref-top"><span class="ref-badge">Kafe &amp; Restoran</span><span class="ref-verified"><i class="bi bi-shield-check"></i> HACCP</span></div>
+        <div class="ref-logo"><img src="/images/brands/b6.webp" alt="Mutfak Cafe" loading="lazy" decoding="async" /></div>
+        <h2>Mutfak Cafe</h2>
+        <p class="ref-desc">Sıcak mutfak, depo ve servis hatları için düzenli aylık haşere ve kemirgen takibi.</p>
+      </article>
+
+      <article class="ref-card" data-cat="kafe">
+        <div class="ref-top"><span class="ref-badge">Kafe &amp; Restoran</span><span class="ref-verified"><i class="bi bi-shield-check"></i> HACCP</span></div>
+        <div class="ref-logo"><img src="/images/brands/b9.webp" alt="Lumberjack Cafe" loading="lazy" decoding="async" /></div>
+        <h2>Lumberjack Cafe</h2>
+        <p class="ref-desc">İç mekan ve dış bahçe oturma alanlarında mevsimsel uçkun ve yürüyen haşere kontrolü.</p>
+      </article>
+
+      <article class="ref-card" data-cat="kafe">
+        <div class="ref-top"><span class="ref-badge">Zincir Kafe</span><span class="ref-verified"><i class="bi bi-shield-check"></i> HACCP</span></div>
+        <div class="ref-logo"><img src="/images/brands/b12.webp" alt="Soulmate Coffee" loading="lazy" decoding="async" /></div>
+        <h2>Soulmate Coffee</h2>
+        <p class="ref-desc">Bar ve depolama bölümlerinde mesai saatlerini aksatmayan kokusuz jel uygulaması.</p>
+      </article>
+
+      <article class="ref-card" data-cat="kafe">
+        <div class="ref-top"><span class="ref-badge">Kafe &amp; Roastery</span><span class="ref-verified"><i class="bi bi-shield-check"></i> HACCP</span></div>
+        <div class="ref-logo"><img src="/images/brands/b13.webp" alt="TreeHouse Cafe" class="blend" loading="lazy" decoding="async" /></div>
+        <h2>TreeHouse Cafe</h2>
+        <p class="ref-desc">Gıda güvenliği kriterlerine uygun periyodik kontrol ve resmi Ek-1 belgelendirme.</p>
+      </article>
+
+      <article class="ref-card" data-cat="kafe">
+        <div class="ref-top"><span class="ref-badge">Kafe</span><span class="ref-verified"><i class="bi bi-shield-check"></i> HACCP</span></div>
+        <div class="ref-logo"><img src="/images/brands/b15.webp" alt="Koala Cafe" class="blend" loading="lazy" decoding="async" /></div>
+        <h2>Koala Cafe</h2>
+        <p class="ref-desc">Mutfak, kiler ve müşteri alanlarında kokusuz, kalıcı haşere koruma programı.</p>
+      </article>
+
+      <article class="ref-card" data-cat="kamu">
+        <div class="ref-top"><span class="ref-badge">Tarım &amp; Hayvancılık</span><span class="ref-verified"><i class="bi bi-shield-check"></i> Larvasit</span></div>
+        <div class="ref-logo"><img src="/images/brands/b4.jpeg" alt="Kanyon Hayvancılık" class="cover" loading="lazy" decoding="async" /></div>
+        <h2>Kanyon Çiftlik</h2>
+        <p class="ref-desc">Çiftlik ve hayvancılık sahalarında kara sinek larvasiti, kene bariyeri ve kemirgen istasyonları.</p>
+      </article>
+    </div>
+
+    <section class="ref-info-box">
+      <h2>Kurumsal İşletmeler Neden Çözüm İlaçlama'yı Tercih Ediyor?</h2>
+      <p>
         Kamu kurumları, zincir oteller, kafeler, gıda üretim tesisleri ve hayvancılık işletmeleri için haşere kontrolü
         yalnızca anlık bir müdahale değil, süreklilik gerektiren bir hijyen ve mevzuat sürecidir. <strong>Uşak Çözüm İlaçlama</strong>
         olarak tüm kurumsal çözüm ortaklarımıza TSE standartlarına uygun, HACCP ve IPM kriterlerini karşılayan periyodik
         takip, kemirgen/sinek monitör haritalandırması ve her ziyaret sonunda <strong>Ek-1 Biyosidal Uygulama İşlem Formu</strong>
         sunuyoruz.
       </p>
-      <p style="color:#3f544a;line-height:1.75;margin:0;">
+      <p>
         İşletmenizin çalışma saatlerini ve üretim akışını aksatmadan, koku ve leke bırakmayan Sağlık Bakanlığı onaylı
         uygulamalarla denetimlere her zaman hazır olmanızı sağlıyoruz. Detaylı kurumsal çözümlerimiz için
         <a href="/hizmetlerimiz" style="color:#0e7a55;font-weight:600;">Hizmetlerimiz</a> ve yetki belgelerimiz için
@@ -137,14 +396,14 @@
     </section>
 
     <div class="pg-cta">
-      <a class="cta-primary" href="https://wa.me/905337356443" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Kurumsal Teklif Alın</a>
+      <a class="cta-primary" href="https://wa.me/905337356443" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i> Kurumsal Teklif Alın</a>
       <a class="cta-outline" href="tel:05337356443"><i class="bi bi-telephone-fill"></i> 0533 735 64 43</a>
       <a class="cta-outline" href="/"><i class="bi bi-arrow-left"></i> Ana Sayfa</a>
     </div>
   </main>
 
   <footer class="simple-footer">
-    <p>&copy; 2026 Uşak Çözüm İlaçlama — Uşak ve çevre iller profesyonel haşere kontrolü.</p>
+    <p>&copy; 2026 Uşak Çözüm İlaçlama — Cumhuriyet Mh., Atatürk Blv. Yanyolu No:41, 64200 Uşak Merkez/Uşak.</p>
     <p style="margin-top: .5rem;">
       <a href="/">Ana Sayfa</a> |
       <a href="/hakkimizda">Hakkımızda</a> |
@@ -154,6 +413,22 @@
     </p>
   </footer>
   <script src="/js/redesign.js"></script>
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('.ref-filter');
+      var cards = document.querySelectorAll('#refGrid .ref-card');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          var cat = btn.getAttribute('data-cat');
+          cards.forEach(function (c) {
+            c.classList.toggle('is-hidden', cat !== 'all' && c.getAttribute('data-cat') !== cat);
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 
 </html>
