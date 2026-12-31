@@ -22,6 +22,7 @@
 - [Uşak Kara Sinek İlaçlama](https://usakcozumilaclama.com/usak-kara-sinek-ilaclama): Larvasit, sinek bandı ve ULV sisleme ile uçkun haşere kontrolü.
 - [Hakkımızda](https://usakcozumilaclama.com/hakkimizda): TSE standartları, Sağlık Bakanlığı onaylı biyosidal ürünler, Ek-1 uygulama formu ve hizmet bölgeleri.
 - [Referanslarımız](https://usakcozumilaclama.com/referanslarimiz): Uşak Belediyesi, oteller, sanayi tesisleri ve kurumsal işletmeler.
+- [Sıkça Sorulan Sorular](https://usakcozumilaclama.com/sss): Fiyatlar, kokusuz uygulama, çocuk/evcil hayvan güvenliği ve Ek-1 formu hakkında yanıtlar.
 
 ## Hizmet Bölgeleri
 - Uşak Merkez, Banaz, Eşme, Sivaslı, Ulubey, Karahallı
