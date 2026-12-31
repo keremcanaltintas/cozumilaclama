@@ -152,7 +152,8 @@ header.sh.s {
   height: 54px;
   width: auto;
   max-width: 200px;
-  object-fit: contain
+  object-fit: contain;
+  mix-blend-mode: multiply
 }
 
 .sh-logo-sep {
