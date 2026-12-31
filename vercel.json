@@ -1,4 +1,26 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/index1",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index1.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index_yedek",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index_yedek.html",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
 }
